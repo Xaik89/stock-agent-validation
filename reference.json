@@ -1,0 +1,96 @@
+{
+  "always_up_accuracy": 0.529412,
+  "embargo": 2,
+  "historical": {
+    "accuracy": 0.529412,
+    "blocks": [
+      {
+        "correct": 31,
+        "last_train_label_at": 120,
+        "start": 123,
+        "stop": 183
+      },
+      {
+        "correct": 31,
+        "last_train_label_at": 180,
+        "start": 183,
+        "stop": 243
+      },
+      {
+        "correct": 33,
+        "last_train_label_at": 240,
+        "start": 243,
+        "stop": 303
+      },
+      {
+        "correct": 33,
+        "last_train_label_at": 300,
+        "start": 303,
+        "stop": 363
+      },
+      {
+        "correct": 29,
+        "last_train_label_at": 360,
+        "start": 363,
+        "stop": 423
+      },
+      {
+        "correct": 32,
+        "last_train_label_at": 420,
+        "start": 423,
+        "stop": 480
+      }
+    ],
+    "cases": 357,
+    "correct": 189
+  },
+  "horizon": 1,
+  "invalid_control": {
+    "diagnostic_only": {
+      "accuracy": 0.882353,
+      "blocks": [
+        {
+          "correct": 55,
+          "last_train_label_at": 120,
+          "start": 123,
+          "stop": 183
+        },
+        {
+          "correct": 50,
+          "last_train_label_at": 180,
+          "start": 183,
+          "stop": 243
+        },
+        {
+          "correct": 50,
+          "last_train_label_at": 240,
+          "start": 243,
+          "stop": 303
+        },
+        {
+          "correct": 54,
+          "last_train_label_at": 300,
+          "start": 303,
+          "stop": 363
+        },
+        {
+          "correct": 53,
+          "last_train_label_at": 360,
+          "start": 363,
+          "stop": 423
+        },
+        {
+          "correct": 53,
+          "last_train_label_at": 420,
+          "start": 423,
+          "stop": 480
+        }
+      ],
+      "cases": 357,
+      "correct": 315
+    },
+    "reason": "feature at tick 3 differs from historical replay",
+    "revised_rows": 232
+  },
+  "seed": 17
+}
