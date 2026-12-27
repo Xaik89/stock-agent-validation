@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 425" role="img">
+<title>Annualized Sharpe by training and test window on synthetic data</title>
+<rect width="100%" height="100%" rx="14" fill="#102535"/>
+<g font-family="system-ui, sans-serif" fill="#f1f6f9">
+<text x="24" y="35" font-size="21" font-weight="600">Selection under replay</text>
+<text x="24" y="59" font-size="14">Annualized Sharpe · synthetic daily returns</text>
+<text x="585" y="35" fill="#8fbbff">■ Training</text>
+<text x="700" y="35" fill="#62dec7">■ Held out</text>
+<path d="M480 87V409" stroke="#a8bac8"/>
+<text x="480" y="79" font-size="13" text-anchor="middle">0</text>
+<text x="24" y="119" font-size="15">F1 · book_3</text>
+<rect x="480.00" y="97" width="96.32" height="15" rx="3" fill="#8fbbff"/>
+<text x="582.32" y="110" font-size="14" text-anchor="start">+0.72</text>
+<rect x="310.22" y="119" width="169.78" height="15" rx="3" fill="#62dec7"/>
+<text x="304.22" y="132" font-size="14" text-anchor="end">-1.27</text>
+<text x="24" y="183" font-size="15">F2 · book_2</text>
+<rect x="480.00" y="161" width="40.48" height="15" rx="3" fill="#8fbbff"/>
+<text x="526.48" y="174" font-size="14" text-anchor="start">+0.30</text>
+<rect x="299.14" y="183" width="180.86" height="15" rx="3" fill="#62dec7"/>
+<text x="293.14" y="196" font-size="14" text-anchor="end">-1.35</text>
+<text x="24" y="247" font-size="15">F3 · book_2</text>
+<rect x="480.00" y="225" width="10.37" height="15" rx="3" fill="#8fbbff"/>
+<text x="496.37" y="238" font-size="14" text-anchor="start">+0.08</text>
+<rect x="480.00" y="247" width="295.00" height="15" rx="3" fill="#62dec7"/>
+<text x="781.00" y="260" font-size="14" text-anchor="start">+2.20</text>
+<text x="24" y="311" font-size="15">F4 · book_2</text>
+<rect x="480.00" y="289" width="104.12" height="15" rx="3" fill="#8fbbff"/>
+<text x="590.12" y="302" font-size="14" text-anchor="start">+0.78</text>
+<rect x="480.00" y="311" width="202.72" height="15" rx="3" fill="#62dec7"/>
+<text x="688.72" y="324" font-size="14" text-anchor="start">+1.51</text>
+<text x="24" y="375" font-size="15">F5 · book_2</text>
+<rect x="480.00" y="353" width="112.60" height="15" rx="3" fill="#8fbbff"/>
+<text x="598.60" y="366" font-size="14" text-anchor="start">+0.84</text>
+<rect x="330.16" y="375" width="149.84" height="15" rx="3" fill="#62dec7"/>
+<text x="324.16" y="388" font-size="14" text-anchor="end">-1.12</text>
+</g></svg>

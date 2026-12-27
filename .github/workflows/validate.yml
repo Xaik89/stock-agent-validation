@@ -1,7 +1,7 @@
 name: Validate and deliver
 on:
   push:
-    branches: [main]
+    branches: [main, validation-framework]
   pull_request:
   workflow_dispatch:
 
@@ -23,7 +23,13 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -v
+      - run: python -m pip install -r requirements.txt
+      - name: Exercise the engine, statistical diagnostics and leakage controls
+        run: python -m pytest -q
+      - name: Rebuild the example chart from a full simulation
+        run: |
+          python -m validation_lab.demo
+          diff -u docs/selection.svg dist/selection.svg
       - name: Reproduce the reference report byte for byte
         run: |
           python backtest.py > report.json
@@ -41,14 +47,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
       - name: Build and verify the report
         run: |
-          mkdir dist
+          python -m validation_lab.demo
+          diff -u docs/selection.svg dist/selection.svg
           python backtest.py > dist/report.json
           diff -u reference.json dist/report.json
           echo "$GITHUB_SHA" > dist/commit.txt
           cd dist
-          sha256sum report.json > SHA256SUMS
+          sha256sum *.json *.csv *.svg commit.txt > SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: validation-${{ github.sha }}
