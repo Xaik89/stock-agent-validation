@@ -90,6 +90,11 @@ def test_demo_and_accounting():
     assert report["pbo"]["n_combinations"] == 70
     assert report["selection"]["n_folds"] == 5
     assert report["diagnostics"]["factor_attribution"]["status"] == "ok"
-    assert len(tables["round_trips"]) == 70
+    trips = tables["round_trips"]
+    # Long-only fixture. Every scheduled weight reduction realizes one portion.
+    reductions = (tables["fills"].delta_weight < 0).sum()
+    assert trips.marked.sum() == 4
+    assert len(trips) == reductions + trips.marked.sum()
+    assert trips.pnl.sum() == pytest.approx(eq.equity.iloc[-1] - 100_000.)
     assert len(tables["fills"]) == 140
     ElementTree.fromstring(render(report["selection"]))

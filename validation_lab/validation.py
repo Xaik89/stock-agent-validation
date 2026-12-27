@@ -208,7 +208,7 @@ def _impact_dollars_at_fill(
     """Square-root impact charged on a single fill in dollars.
 
     Mirrors the per-(date, symbol) contribution of ``engine._impact_cost`` so the
-    trade-level ledger sums back to the same total the portfolio path paid.
+    caller scales this reference-capital charge by prior NAV / capital_base.
     """
     if cost_model.impact_coef <= 0.0 or dollar_volume is None or capital_base <= 0.0:
         return 0.0
@@ -237,8 +237,7 @@ def _path_metrics(
     """
     equity = initial_capital + np.r_[0.0, np.cumsum(pnls)]
     returns = np.diff(equity) / equity[:-1] if len(equity) > 1 else np.array([0.0])
-    std = returns.std()
-    sharpe = float(returns.mean() / (std + 1e-10) * np.sqrt(bars_per_year))
+    sharpe = _sharpe(returns, bars_per_year)
     peak = np.maximum.accumulate(equity)
     dd = (equity - peak) / np.where(peak > 0, peak, 1.0)
     max_dd = float(dd.min())

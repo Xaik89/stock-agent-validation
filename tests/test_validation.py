@@ -157,8 +157,12 @@ def test_monte_carlo_bars_per_year_scales() -> None:
     ]
     base = monte_carlo_test(trades, 10000.0, n_simulations=50)
     scaled = monte_carlo_test(trades, 10000.0, n_simulations=50, bars_per_year=1008)
-    assert base["actual_sharpe"] != 0.0
-    assert abs(scaled["actual_sharpe"] / base["actual_sharpe"] - 2.0) < 1e-6
+    # Both reports round independently to four decimals. Compute the exact
+    # reference before annualizing and rounding, including the first trade.
+    returns = np.array([100 / 10000, -100 / 10100, 200 / 10000])
+    daily = returns.mean() / returns.std()
+    assert base["actual_sharpe"] == round(daily * np.sqrt(252), 4)
+    assert scaled["actual_sharpe"] == round(daily * np.sqrt(1008), 4)
 
 
 def test_engine_forwards_periods_per_year_to_validation() -> None:
@@ -184,7 +188,7 @@ def test_engine_forwards_periods_per_year_to_validation() -> None:
     headline = result.metrics["sharpe_net"]
     boot = result.validation["bootstrap"]["observed_sharpe"]
     assert headline != 0.0
-    assert abs(boot / headline - 1.0) < 0.1
+    assert boot == round(headline, 4)
 
 
 def test_force_flat_at_bar_end_charges_round_trip_and_keeps_daily_trades() -> None:
@@ -207,6 +211,8 @@ def test_force_flat_at_bar_end_charges_round_trip_and_keeps_daily_trades() -> No
     assert len(result.completed_trades) == 3
     assert (result.completed_trades["holding_days"] == 0).all()
     assert result.validation["trade_summary"]["total_trades"] == 3
+    assert result.trades.delta_weight.tolist() == [1., -1.] * 3
+    assert result.trades.price.tolist() == [100., 101., 101., 102., 102., 103.]
 
 
 def test_bootstrap_sharpe_ci_basic() -> None:

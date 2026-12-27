@@ -161,4 +161,4 @@ def test_run_validation_integration() -> None:
     assert "deflated_sharpe" in result.validation
     dsr_info = result.validation["deflated_sharpe"]
     assert dsr_info["n_trials"] == 10.0
-    assert dsr_info["n_observations"] == 5.0
+    assert dsr_info["n_observations"] == len(dates)  # includes the first bar
