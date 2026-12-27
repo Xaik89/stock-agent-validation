@@ -94,6 +94,7 @@ def compute_validation_extras(
     *,
     execution_model: ExecutionModel,
     equity_curve: pd.Series,
+    net_returns: pd.Series | None = None,
     benchmark_close: pd.Series | None = None,
     rates_close: pd.Series | None = None,
     universe_close: pd.DataFrame | None = None,
@@ -113,7 +114,8 @@ def compute_validation_extras(
 ) -> ValidationExtrasReport:
     """Compute the hardening report from already-built engine artifacts."""
     block = block_bootstrap_sharpe_ci(
-        equity_curve, block_size=block_size, bars_per_year=bars_per_year
+        equity_curve, block_size=block_size, bars_per_year=bars_per_year,
+        excess_returns=None if net_returns is None else net_returns - risk_free_rate / bars_per_year,
     )
     purged = purged_embargoed_walk_forward(
         equity_curve,

@@ -235,7 +235,8 @@ def deflated_sharpe_from_returns(
     stats = compute_returns_stats(returns)
 
     mean = stats["mean"]
-    std = stats["std"]
+    # Match the population volatility used in the portfolio and bootstrap.
+    std = float(np.std(returns, ddof=0))
 
     observed_sharpe = (
         float(math.sqrt(annualization_factor) * mean / std)

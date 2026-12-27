@@ -72,8 +72,13 @@ def _net_return_series(model: ExecutionModel, cost_model: CostModel) -> np.ndarr
     for book_np, ret_np in zip(books, rets, strict=True):
         gross = gross + (book_np * ret_np).sum(axis=1)
     weights = model.trade_weights
-    turnover = (weights - weights.shift(1).fillna(0.0)).abs().sum(axis=1).to_numpy()
+    turnover = model.turnover
+    if turnover is None:
+        turnover = weights.diff().fillna(weights).abs().sum(axis=1)
+    turnover = turnover.to_numpy(dtype=float)
     cost = turnover * cost_model.total_rate
+    if model.financing_return is not None:
+        cost += model.financing_return.to_numpy(dtype=float)
     # Treat impact as proportional to per-bar turnover at a fixed participation
     # of 1 — the worst-case fully-paid-impact bound the cost model expresses.
     if cost_model.impact_coef > 0.0:
@@ -111,6 +116,7 @@ def cost_stress_surface(
     measured_cost_evidence: str | None = None,
 ) -> CostStressSurface:
     """Sweep the cost grid and report the Sharpe surface plus the fragility gap."""
+    rf = model.risk_free_rate / bars_per_year
     cells: list[CostStressCell] = []
     for tx, sl, im in product(transaction_grid, slippage_grid, impact_grid):
         cm = CostModel(transaction_bps=tx, slippage_bps=sl, impact_coef=im)
@@ -120,7 +126,7 @@ def cost_stress_surface(
                 transaction_bps=tx,
                 slippage_bps=sl,
                 impact_coef=im,
-                net_sharpe=_sharpe(net, bars_per_year),
+                net_sharpe=_sharpe(net - rf, bars_per_year),
                 annualized_return=_annualized_return(net, bars_per_year),
             )
         )
@@ -132,7 +138,7 @@ def cost_stress_surface(
         transaction_bps=base_cm.transaction_bps,
         slippage_bps=base_cm.slippage_bps,
         impact_coef=base_cm.impact_coef,
-        net_sharpe=_sharpe(base_net, bars_per_year),
+        net_sharpe=_sharpe(base_net - rf, bars_per_year),
         annualized_return=_annualized_return(base_net, bars_per_year),
     )
     # Separate spread sensitivity from the full-participation impact bound.
@@ -157,7 +163,7 @@ def cost_stress_surface(
             impact_coef=0.0,
         )
         bound_net = _net_return_series(model, bound_cm)
-        sharpe_at_bound = _sharpe(bound_net, bars_per_year)
+        sharpe_at_bound = _sharpe(bound_net - rf, bars_per_year)
         measured = {
             "bound_bps_per_side": float(measured_cost_bound_bps),
             "evidence": measured_cost_evidence,

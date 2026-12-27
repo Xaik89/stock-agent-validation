@@ -22,7 +22,8 @@ class CompletedTrade:
     pnl: float
     pnl_pct: float
     holding_days: int
-    impact_dollars: float = 0.0  # square-root market-impact charged on entry + exit fills
+    impact_dollars: float = 0.0
+    marked: bool = False  # terminal valuation without an executed exit
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,9 @@ class ExecutionModel:
     dollar_volume: pd.DataFrame | None = None
     capital_base: float = 0.0
     completed_trades: list[CompletedTrade] | None = None
+    turnover: pd.Series | None = None
+    financing_return: pd.Series | None = None
+    risk_free_rate: float = 0.0
 
     @classmethod
     def from_close(
@@ -79,6 +83,15 @@ class ExecutionModel:
         )
 
 
+@dataclass
+class _Position:
+    entered: pd.Timestamp
+    notional: float = 0.0
+    units: float = 0.0
+    pnl: float = 0.0
+    impact: float = 0.0
+
+
 def reconstruct_completed_trades(
     prices: pd.DataFrame,
     target_weights: pd.DataFrame,
@@ -86,214 +99,101 @@ def reconstruct_completed_trades(
     cost_model: CostModel,
     dollar_volume: pd.DataFrame | None = None,
     capital_base: float = 0.0,
+    *,
+    closing_prices: pd.DataFrame | None = None,
 ) -> list[CompletedTrade]:
-    """Reconstruct completed round-trip trades from target weights and price history.
+    """Attribute the engine's bar P&L to reductions in target exposure.
 
-    Uses an average cost method: tracking open positions per symbol, updating
-    average entry price on size increases, and realizing PnL/recording completed trades
-    on size decreases.
-
-    When ``dollar_volume`` and ``capital_base`` are provided and the cost model has a
-    positive ``impact_coef``, the reconstruction also charges square-root market impact
-    on each entry and exit fill using the same formula the portfolio engine applies. The
-    per-trade ``impact_dollars`` therefore aggregates the same drag that ``_impact_cost``
-    bakes into portfolio returns, so trade-level diagnostics stay in lockstep with the
-    audited engine total.
+    Prices are fills. Supply closing_prices for next-open execution. Constant
+    weights earn a fraction of each bar's prior NAV, so entry units describe
+    initial exposure, not a fixed-share holding. A reduction realizes the
+    corresponding fraction of accumulated P&L. The last mark has no exit fee.
     """
-    previous_weights = target_weights.shift(1).fillna(0.0)
-    previous_equity = equity["equity"].shift(1).fillna(float(equity["equity"].iloc[0]))
+    w = target_weights
+    fills = prices.reindex_like(w)
+    closes = fills if closing_prices is None else closing_prices.reindex_like(w)
+    previous = w.shift(1, fill_value=0.0)
+    delta = w - previous
+    nav = equity["equity"].shift(1)
+    if capital_base <= 0:
+        first_return = equity["net_return"].iloc[0] if "net_return" in equity else 0.0
+        capital_base = float(equity["equity"].iloc[0] / (1 + first_return))
+    nav.iloc[0] = capital_base
 
-    # Track open positions: symbol -> {qty, entry_price, entry_time, cost, impact}
-    open_positions: dict[str, dict[str, Any]] = {}
-    completed_trades: list[CompletedTrade] = []
+    # The carried book earns the move up to the fill, the new one the move
+    # from the fill to the close. Both use the same start-of-bar capital.
+    before = previous * (fills / closes.shift(1) - 1).fillna(0.0)
+    after = w * (closes / fills - 1).fillna(0.0)
+    if "financing_return" in equity:
+        exposure = (previous if closing_prices is None else w).abs()
+        share = exposure.div(exposure.sum(axis=1).replace(0, np.nan), axis=0).fillna(0)
+        fees = share.mul(equity["financing_return"], axis=0)
+        if closing_prices is None:
+            before -= fees
+        else:
+            after -= fees
 
-    # Iterate over changed weights only, in stable column order.
-    symbols = list(target_weights.columns)
-    dates = target_weights.index
-    target_arr = target_weights.to_numpy(dtype=float)
-    previous_arr = previous_weights.to_numpy(dtype=float)
-    price_arr = prices.reindex(index=dates, columns=symbols).to_numpy(dtype=float)
-    equity_arr = previous_equity.to_numpy(dtype=float)
-    moved_mask = np.abs(target_arr - previous_arr) >= 1e-12
+    # Prefix sums let us process only changed weights. At each fill the old
+    # position has earned the prefix less this bar's post-fill contribution.
+    earned = (before + after).mul(nav, axis=0).cumsum()
+    at_fill = earned - after.mul(nav, axis=0)
+    completed: list[CompletedTrade] = []
+    positions: dict[str, _Position] = {}
+    checkpoints: dict[str, float] = {}
 
-    for i, date in enumerate(dates):
-        eq_val = float(equity_arr[i])
-        for j in np.nonzero(moved_mask[i])[0]:
-            symbol = symbols[j]
-            w_target = float(target_arr[i, j])
-            w_prev = float(previous_arr[i, j])
+    def realize(symbol, date, price, direction, fraction, fee, impact, marked=False):
+        pos = positions[symbol]
+        basis = pos.notional * fraction
+        pnl = pos.pnl * fraction - fee
+        completed.append(CompletedTrade(
+            symbol=symbol, direction=direction, entry_price=pos.notional / pos.units,
+            exit_price=price, entry_time=pos.entered, exit_time=date,
+            size=pos.units * fraction, pnl=pnl, pnl_pct=pnl / basis,
+            holding_days=(date - pos.entered).days,
+            impact_dollars=pos.impact * fraction + impact, marked=marked,
+        ))
+        if fraction == 1.0:
+            del positions[symbol]
+        else:
+            pos.units *= 1 - fraction
+            pos.notional *= 1 - fraction
+            pos.pnl *= 1 - fraction
+            pos.impact *= 1 - fraction
 
-            price = float(price_arr[i, j])
-            if price <= 0:
-                continue
+    changes = delta.stack()
+    for (date, symbol), change in changes[changes != 0].items():
+        old, new = previous.at[date, symbol], w.at[date, symbol]
+        price = float(fills.at[date, symbol])
+        capital = float(nav.at[date])
+        prefix = float(at_fill.at[date, symbol])
+        if old:
+            positions[symbol].pnl += prefix - checkpoints[symbol]
+        checkpoints[symbol] = prefix
+        impact = _impact_dollars_at_fill(
+            delta_weight=change, capital_base=capital_base, cost_model=cost_model,
+            dollar_volume=dollar_volume, date=date, symbol=symbol,
+        ) * capital / capital_base
+        fee = abs(change) * capital * cost_model.total_rate + impact
+        # A reversal pays one combined impact charge, split between the two sides.
+        closed = min(abs(old), abs(change)) if old * change < 0 else 0.0
+        exit_share = closed / abs(change)
+        if closed:
+            realize(symbol, date, price, 1 if old > 0 else -1,
+                    closed / abs(old), fee * exit_share, impact * exit_share)
+        if exit_share < 1.0:
+            pos = positions.setdefault(symbol, _Position(date))
+            added = (abs(change) - closed) * capital
+            pos.notional += added
+            pos.units += added / price
+            pos.pnl -= fee * (1 - exit_share)
+            pos.impact += impact * (1 - exit_share)
 
-            pos = open_positions.get(symbol)
-            current_qty = pos["qty"] if pos is not None else 0.0
-            delta_weight = w_target - w_prev
-            target_qty = (w_target * eq_val) / price
-
-            if abs(target_qty - current_qty) < 1e-8:
-                continue
-
-            step_impact = _impact_dollars_at_fill(
-                delta_weight=delta_weight,
-                capital_base=capital_base,
-                cost_model=cost_model,
-                dollar_volume=dollar_volume,
-                date=date,
-                symbol=symbol,
-            )
-
-            if pos is None:
-                # No open position
-                if abs(target_qty) > 1e-8:
-                    open_positions[symbol] = {
-                        "qty": target_qty,
-                        "entry_price": price,
-                        "entry_time": date,
-                        "cost": abs(target_qty) * price * cost_model.total_rate,
-                        "impact": step_impact,
-                    }
-            else:
-                current_qty = pos["qty"]
-                # Direction of the position (1 for long, -1 for short)
-                direction = 1 if current_qty > 0 else -1
-
-                # Check if we are closing/reducing or increasing
-                if (target_qty >= 0 and current_qty >= 0) or (target_qty <= 0 and current_qty <= 0):
-                    # Same direction: increase or decrease size
-                    if abs(target_qty) > abs(current_qty):
-                        # Increase size: update average entry price
-                        added_qty = target_qty - current_qty
-                        new_cost = pos["cost"] + abs(added_qty) * price * cost_model.total_rate
-                        avg_price = (
-                            abs(current_qty) * pos["entry_price"] + abs(added_qty) * price
-                        ) / abs(target_qty)
-                        open_positions[symbol] = {
-                            "qty": target_qty,
-                            "entry_price": avg_price,
-                            "entry_time": pos["entry_time"],
-                            "cost": new_cost,
-                            "impact": pos["impact"] + step_impact,
-                        }
-                    elif abs(target_qty) < abs(current_qty):
-                        # Reduce size: realize PnL for the closed portion
-                        closed_qty = current_qty - target_qty
-                        pnl_raw = direction * (price - pos["entry_price"]) * abs(closed_qty)
-                        # Estimate proportional commission/costs
-                        prop_cost = pos["cost"] * (abs(closed_qty) / abs(current_qty))
-                        prop_entry_impact = pos["impact"] * (
-                            abs(closed_qty) / abs(current_qty)
-                        )
-                        exit_cost = abs(closed_qty) * price * cost_model.total_rate
-                        trade_impact = prop_entry_impact + step_impact
-                        net_pnl = pnl_raw - prop_cost - exit_cost - trade_impact
-
-                        holding_days = (date - pos["entry_time"]).days
-                        completed_trades.append(
-                            CompletedTrade(
-                                symbol=symbol,
-                                direction=direction,
-                                entry_price=pos["entry_price"],
-                                exit_price=price,
-                                entry_time=pos["entry_time"],
-                                exit_time=date,
-                                size=abs(closed_qty),
-                                pnl=net_pnl,
-                                pnl_pct=net_pnl / (abs(closed_qty) * pos["entry_price"]),
-                                holding_days=holding_days,
-                                impact_dollars=trade_impact,
-                            )
-                        )
-
-                        if abs(target_qty) < 1e-8:
-                            open_positions.pop(symbol, None)
-                        else:
-                            open_positions[symbol] = {
-                                "qty": target_qty,
-                                "entry_price": pos["entry_price"],
-                                "entry_time": pos["entry_time"],
-                                "cost": pos["cost"] - prop_cost,
-                                "impact": pos["impact"] - prop_entry_impact,
-                            }
-                else:
-                    # Reverse direction: split the engine's single step_impact between
-                    # closing the old book (share = |w_prev|/|Δw|) and opening the new
-                    # one (share = |w_target|/|Δw|). The two shares sum back to
-                    # step_impact so portfolio-level totals stay invariant.
-                    delta_abs = abs(delta_weight)
-                    if delta_abs > 0:
-                        exit_share = abs(w_prev) / delta_abs
-                        entry_share = abs(w_target) / delta_abs
-                    else:
-                        exit_share = 1.0
-                        entry_share = 0.0
-                    exit_step_impact = step_impact * exit_share
-                    entry_step_impact = step_impact * entry_share
-
-                    pnl_raw = direction * (price - pos["entry_price"]) * abs(current_qty)
-                    exit_cost_old = abs(current_qty) * price * cost_model.total_rate
-                    trade_impact = pos["impact"] + exit_step_impact
-                    net_pnl = pnl_raw - pos["cost"] - exit_cost_old - trade_impact
-                    holding_days = (date - pos["entry_time"]).days
-                    completed_trades.append(
-                        CompletedTrade(
-                            symbol=symbol,
-                            direction=direction,
-                            entry_price=pos["entry_price"],
-                            exit_price=price,
-                            entry_time=pos["entry_time"],
-                            exit_time=date,
-                            size=abs(current_qty),
-                            pnl=net_pnl,
-                            pnl_pct=net_pnl / (abs(current_qty) * pos["entry_price"]),
-                            holding_days=holding_days,
-                            impact_dollars=trade_impact,
-                        )
-                    )
-
-                    # Then open the new position
-                    if abs(target_qty) > 1e-8:
-                        open_positions[symbol] = {
-                            "qty": target_qty,
-                            "entry_price": price,
-                            "entry_time": date,
-                            "cost": abs(target_qty) * price * cost_model.total_rate,
-                            "impact": entry_step_impact,
-                        }
-                    else:
-                        open_positions.pop(symbol, None)
-
-    # Clean up open positions at the end of the backtest
-    end_date = target_weights.index[-1]
-    for symbol, pos in list(open_positions.items()):
-        current_qty = pos["qty"]
-        direction = 1 if current_qty > 0 else -1
-        price = float(prices.loc[end_date, symbol])
-        pnl_raw = direction * (price - pos["entry_price"]) * abs(current_qty)
-        exit_cost = abs(current_qty) * price * cost_model.total_rate
-        # No new fill occurs at the synthetic unwind; only the carried entry impact
-        # is realized.
-        trade_impact = pos["impact"]
-        net_pnl = pnl_raw - pos["cost"] - exit_cost - trade_impact
-        holding_days = (end_date - pos["entry_time"]).days
-        completed_trades.append(
-            CompletedTrade(
-                symbol=symbol,
-                direction=direction,
-                entry_price=pos["entry_price"],
-                exit_price=price,
-                entry_time=pos["entry_time"],
-                exit_time=end_date,
-                size=abs(current_qty),
-                pnl=net_pnl,
-                pnl_pct=net_pnl / (abs(current_qty) * pos["entry_price"]),
-                holding_days=holding_days,
-                impact_dollars=trade_impact,
-            )
-        )
-
-    return completed_trades
+    last = w.index[-1]
+    for symbol in list(positions):
+        positions[symbol].pnl += earned.at[last, symbol] - checkpoints[symbol]
+        realize(symbol, last, float(closes.at[last, symbol]),
+                1 if w.at[last, symbol] > 0 else -1, 1.0, 0.0, 0.0, marked=True)
+    return completed
 
 
 def _impact_dollars_at_fill(
@@ -308,7 +208,7 @@ def _impact_dollars_at_fill(
     """Square-root impact charged on a single fill in dollars.
 
     Mirrors the per-(date, symbol) contribution of ``engine._impact_cost`` so the
-    trade-level ledger sums back to the same total the portfolio path paid.
+    caller scales this reference-capital charge by prior NAV / capital_base.
     """
     if cost_model.impact_coef <= 0.0 or dollar_volume is None or capital_base <= 0.0:
         return 0.0
@@ -335,10 +235,9 @@ def _path_metrics(
     so this Sharpe is for ranking shuffled paths against the observed one and is
     not expected to equal the headline bar Sharpe.
     """
-    equity = initial_capital + np.cumsum(pnls)
+    equity = initial_capital + np.r_[0.0, np.cumsum(pnls)]
     returns = np.diff(equity) / equity[:-1] if len(equity) > 1 else np.array([0.0])
-    std = returns.std()
-    sharpe = float(returns.mean() / (std + 1e-10) * np.sqrt(bars_per_year))
+    sharpe = _sharpe(returns, bars_per_year)
     peak = np.maximum.accumulate(equity)
     dd = (equity - peak) / np.where(peak > 0, peak, 1.0)
     max_dd = float(dd.min())
@@ -402,7 +301,7 @@ def monte_carlo_test(
 
 def _sharpe(returns: np.ndarray, bars_per_year: int = 252) -> float:
     std = returns.std()
-    return float(returns.mean() / (std + 1e-10) * np.sqrt(bars_per_year))
+    return float(returns.mean() / std * np.sqrt(bars_per_year)) if std > 0 else 0.0
 
 
 def _block_row_permutation(
@@ -480,7 +379,7 @@ def permutation_test(
         for book_np, ret_np in zip(books, rets, strict=True):
             aligned = ret_np if perm is None else ret_np[perm]
             gross = gross + (book_np * aligned).sum(axis=1)
-        return _sharpe(gross - cost, bars_per_year)
+        return _sharpe(gross - cost - model.risk_free_rate / bars_per_year, bars_per_year)
 
     observed = net_sharpe(None)
     rng = np.random.default_rng(seed)
@@ -514,9 +413,12 @@ def bootstrap_sharpe_ci(
     confidence: float = 0.95,
     bars_per_year: int = 252,
     seed: int = 42,
+    *,
+    excess_returns: pd.Series | None = None,
 ) -> dict[str, Any]:
-    """Resample daily returns to estimate Sharpe ratio confidence interval."""
-    returns = equity_curve.pct_change().dropna().values
+    """Use exact engine excess returns when supplied, otherwise infer from NAV."""
+    series = equity_curve.pct_change().dropna() if excess_returns is None else excess_returns
+    returns = series.to_numpy(dtype=float)
     if len(returns) < 5:
         return {"error": "need at least 5 return observations for bootstrap"}
 
@@ -628,11 +530,13 @@ def block_bootstrap_sharpe_ci(
     confidence: float = 0.95,
     bars_per_year: int = 252,
     seed: int = 42,
+    excess_returns: pd.Series | None = None,
 ) -> dict[str, Any]:
     """Circular moving-block bootstrap for serially correlated returns."""
     if block_size < 1:
         raise ValueError(f"block_size must be >= 1; got {block_size}")
-    returns = equity_curve.pct_change().dropna().to_numpy(dtype=float)
+    series = equity_curve.pct_change().dropna() if excess_returns is None else excess_returns
+    returns = series.to_numpy(dtype=float)
     if len(returns) < max(block_size * 2, 5):
         return {"error": "need at least 2 blocks worth of return observations"}
 
@@ -806,6 +710,10 @@ def run_validation(
         )
     )
 
+    net = equity_df.get("net_return")
+    if net is None:
+        net = equity.div(equity.shift(1, fill_value=initial_capital)) - 1
+    excess = net - model.risk_free_rate / bars_per_year
     results = {
         "monte_carlo": monte_carlo_test(
             trades, initial_capital, seed=seed, bars_per_year=bars_per_year
@@ -816,11 +724,13 @@ def run_validation(
             bars_per_year=bars_per_year,
             seed=seed,
         ),
-        "bootstrap": bootstrap_sharpe_ci(equity, bars_per_year=bars_per_year, seed=seed),
+        "bootstrap": bootstrap_sharpe_ci(
+            equity, bars_per_year=bars_per_year, seed=seed, excess_returns=excess,
+        ),
         "walk_forward": walk_forward_analysis(equity, trades, bars_per_year=bars_per_year),
     }
 
-    returns_arr = equity.pct_change().dropna().values
+    returns_arr = excess.to_numpy(dtype=float)
     # Keep the single-trial estimate alongside the multiple-testing adjustment.
     results["deflated_sharpe_raw"] = deflated_sharpe_from_returns(
         returns_arr, n_trials=1, annualization_factor=bars_per_year

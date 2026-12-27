@@ -2,11 +2,15 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
+
+from validation_lab.validation_extras import ValidationExtrasConfig
 
 from validation_lab.costs import CostModel
 from validation_lab.engine import run_weight_backtest
 from validation_lab.validation import (
     CompletedTrade,
+    _path_metrics,
     ExecutionModel,
     bootstrap_sharpe_ci,
     monte_carlo_test,
@@ -74,12 +78,10 @@ def test_reconstruct_completed_trades_with_costs() -> None:
 
     assert len(trades) == 1
     t = trades[0]
-    # size = 995 shares (due to costs deducted on day 1)
-    # gross pnl = (120 - 100) * 995 = 19900
-    # entry cost = 995 * 100 * 0.005 = 497.5
-    # exit cost = 995 * 120 * 0.005 = 597
-    # net pnl = 19900 - 497.5 - 597 = 18805.5
-    assert abs(t.pnl - 18805.5) < 1e-2
+    # Entry costs 500 on the initial 100k. The final fee is 0.5% of prior NAV.
+    expected = 99_500 * 1.1 * (120 / 110 - 0.005) - 100_000
+    assert t.pnl == pytest.approx(expected)
+    assert result.metrics["profit"] == pytest.approx(expected)
 
 
 def test_monte_carlo_test_basic() -> None:
@@ -155,8 +157,12 @@ def test_monte_carlo_bars_per_year_scales() -> None:
     ]
     base = monte_carlo_test(trades, 10000.0, n_simulations=50)
     scaled = monte_carlo_test(trades, 10000.0, n_simulations=50, bars_per_year=1008)
-    assert base["actual_sharpe"] != 0.0
-    assert abs(scaled["actual_sharpe"] / base["actual_sharpe"] - 2.0) < 1e-6
+    # Both reports round independently to four decimals. Compute the exact
+    # reference before annualizing and rounding, including the first trade.
+    returns = np.array([100 / 10000, -100 / 10100, 200 / 10000])
+    daily = returns.mean() / returns.std()
+    assert base["actual_sharpe"] == round(daily * np.sqrt(252), 4)
+    assert scaled["actual_sharpe"] == round(daily * np.sqrt(1008), 4)
 
 
 def test_engine_forwards_periods_per_year_to_validation() -> None:
@@ -182,7 +188,7 @@ def test_engine_forwards_periods_per_year_to_validation() -> None:
     headline = result.metrics["sharpe_net"]
     boot = result.validation["bootstrap"]["observed_sharpe"]
     assert headline != 0.0
-    assert abs(boot / headline - 1.0) < 0.1
+    assert boot == round(headline, 4)
 
 
 def test_force_flat_at_bar_end_charges_round_trip_and_keeps_daily_trades() -> None:
@@ -205,6 +211,8 @@ def test_force_flat_at_bar_end_charges_round_trip_and_keeps_daily_trades() -> No
     assert len(result.completed_trades) == 3
     assert (result.completed_trades["holding_days"] == 0).all()
     assert result.validation["trade_summary"]["total_trades"] == 3
+    assert result.trades.delta_weight.tolist() == [1., -1.] * 3
+    assert result.trades.price.tolist() == [100., 101., 101., 102., 102., 103.]
 
 
 def test_bootstrap_sharpe_ci_basic() -> None:
@@ -292,176 +300,25 @@ def test_run_validation_raw_dsr_is_undeflated_vs_trial_count() -> None:
     assert deflated["dsr_p_value"] >= raw["dsr_p_value"]
 
 
-def _reference_reconstruct_completed_trades(
-    prices: pd.DataFrame,
-    target_weights: pd.DataFrame,
-    equity: pd.DataFrame,
-    cost_model: CostModel,
-    dollar_volume: pd.DataFrame | None = None,
-    capital_base: float = 0.0,
-) -> list[CompletedTrade]:
-    """Independent scalar reference for the vectorized trade ledger."""
-    from validation_lab.validation import _impact_dollars_at_fill
-
-    previous_weights = target_weights.shift(1).fillna(0.0)
-    previous_equity = equity["equity"].shift(1).fillna(float(equity["equity"].iloc[0]))
-    open_positions: dict[str, dict] = {}
-    completed_trades: list[CompletedTrade] = []
-
-    for date in target_weights.index:
-        eq_val = float(previous_equity.loc[date])
-        for symbol in target_weights.columns:
-            w_target = float(target_weights.loc[date, symbol])
-            w_prev = float(previous_weights.loc[date, symbol])
-            price = float(prices.loc[date, symbol])
-            if price <= 0:
-                continue
-            pos = open_positions.get(symbol)
-            current_qty = pos["qty"] if pos is not None else 0.0
-            delta_weight = w_target - w_prev
-            if abs(delta_weight) < 1e-12:
-                target_qty = current_qty
-            else:
-                target_qty = (w_target * eq_val) / price
-            if abs(target_qty - current_qty) < 1e-8:
-                continue
-            step_impact = _impact_dollars_at_fill(
-                delta_weight=delta_weight,
-                capital_base=capital_base,
-                cost_model=cost_model,
-                dollar_volume=dollar_volume,
-                date=date,
-                symbol=symbol,
-            )
-            if pos is None:
-                if abs(target_qty) > 1e-8:
-                    open_positions[symbol] = {
-                        "qty": target_qty,
-                        "entry_price": price,
-                        "entry_time": date,
-                        "cost": abs(target_qty) * price * cost_model.total_rate,
-                        "impact": step_impact,
-                    }
-            else:
-                current_qty = pos["qty"]
-                direction = 1 if current_qty > 0 else -1
-                if (target_qty >= 0 and current_qty >= 0) or (
-                    target_qty <= 0 and current_qty <= 0
-                ):
-                    if abs(target_qty) > abs(current_qty):
-                        added_qty = target_qty - current_qty
-                        new_cost = pos["cost"] + abs(added_qty) * price * cost_model.total_rate
-                        avg_price = (
-                            abs(current_qty) * pos["entry_price"] + abs(added_qty) * price
-                        ) / abs(target_qty)
-                        open_positions[symbol] = {
-                            "qty": target_qty,
-                            "entry_price": avg_price,
-                            "entry_time": pos["entry_time"],
-                            "cost": new_cost,
-                            "impact": pos["impact"] + step_impact,
-                        }
-                    elif abs(target_qty) < abs(current_qty):
-                        closed_qty = current_qty - target_qty
-                        pnl_raw = direction * (price - pos["entry_price"]) * abs(closed_qty)
-                        prop_cost = pos["cost"] * (abs(closed_qty) / abs(current_qty))
-                        prop_entry_impact = pos["impact"] * (abs(closed_qty) / abs(current_qty))
-                        exit_cost = abs(closed_qty) * price * cost_model.total_rate
-                        trade_impact = prop_entry_impact + step_impact
-                        net_pnl = pnl_raw - prop_cost - exit_cost - trade_impact
-                        holding_days = (date - pos["entry_time"]).days
-                        completed_trades.append(
-                            CompletedTrade(
-                                symbol=symbol,
-                                direction=direction,
-                                entry_price=pos["entry_price"],
-                                exit_price=price,
-                                entry_time=pos["entry_time"],
-                                exit_time=date,
-                                size=abs(closed_qty),
-                                pnl=net_pnl,
-                                pnl_pct=net_pnl / (abs(closed_qty) * pos["entry_price"]),
-                                holding_days=holding_days,
-                                impact_dollars=trade_impact,
-                            )
-                        )
-                        if abs(target_qty) < 1e-8:
-                            open_positions.pop(symbol, None)
-                        else:
-                            open_positions[symbol] = {
-                                "qty": target_qty,
-                                "entry_price": pos["entry_price"],
-                                "entry_time": pos["entry_time"],
-                                "cost": pos["cost"] - prop_cost,
-                                "impact": pos["impact"] - prop_entry_impact,
-                            }
-                else:
-                    delta_abs = abs(delta_weight)
-                    if delta_abs > 0:
-                        exit_share = abs(w_prev) / delta_abs
-                        entry_share = abs(w_target) / delta_abs
-                    else:
-                        exit_share = 1.0
-                        entry_share = 0.0
-                    exit_step_impact = step_impact * exit_share
-                    entry_step_impact = step_impact * entry_share
-                    pnl_raw = direction * (price - pos["entry_price"]) * abs(current_qty)
-                    exit_cost_old = abs(current_qty) * price * cost_model.total_rate
-                    trade_impact = pos["impact"] + exit_step_impact
-                    net_pnl = pnl_raw - pos["cost"] - exit_cost_old - trade_impact
-                    holding_days = (date - pos["entry_time"]).days
-                    completed_trades.append(
-                        CompletedTrade(
-                            symbol=symbol,
-                            direction=direction,
-                            entry_price=pos["entry_price"],
-                            exit_price=price,
-                            entry_time=pos["entry_time"],
-                            exit_time=date,
-                            size=abs(current_qty),
-                            pnl=net_pnl,
-                            pnl_pct=net_pnl / (abs(current_qty) * pos["entry_price"]),
-                            holding_days=holding_days,
-                            impact_dollars=trade_impact,
-                        )
-                    )
-                    if abs(target_qty) > 1e-8:
-                        open_positions[symbol] = {
-                            "qty": target_qty,
-                            "entry_price": price,
-                            "entry_time": date,
-                            "cost": abs(target_qty) * price * cost_model.total_rate,
-                            "impact": entry_step_impact,
-                        }
-                    else:
-                        open_positions.pop(symbol, None)
-
-    end_date = target_weights.index[-1]
-    for symbol, pos in list(open_positions.items()):
-        current_qty = pos["qty"]
-        direction = 1 if current_qty > 0 else -1
-        price = float(prices.loc[end_date, symbol])
-        pnl_raw = direction * (price - pos["entry_price"]) * abs(current_qty)
-        exit_cost = abs(current_qty) * price * cost_model.total_rate
-        trade_impact = pos["impact"]
-        net_pnl = pnl_raw - pos["cost"] - exit_cost - trade_impact
-        holding_days = (end_date - pos["entry_time"]).days
-        completed_trades.append(
-            CompletedTrade(
-                symbol=symbol,
-                direction=direction,
-                entry_price=pos["entry_price"],
-                exit_price=price,
-                entry_time=pos["entry_time"],
-                exit_time=end_date,
-                size=abs(current_qty),
-                pnl=net_pnl,
-                pnl_pct=net_pnl / (abs(current_qty) * pos["entry_price"]),
-                holding_days=holding_days,
-                impact_dollars=trade_impact,
-            )
-        )
-    return completed_trades
+def _reference_totals(prices, weights, equity, costs, volume, capital):
+    """Scalar cash-flow oracle per asset, independent of the ledger's lot rules."""
+    expected = {}
+    for symbol in weights.columns:
+        held = pnl = impact = 0.0
+        previous = None
+        nav = capital
+        for date in weights.index:
+            price = prices.at[date, symbol]
+            if held:
+                pnl += held * nav * (price / previous - 1)
+            target = weights.at[date, symbol]
+            change = abs(target - held)
+            participation = change * capital / volume.at[date, symbol]
+            impact += nav * change * costs.impact_coef * np.sqrt(participation)
+            pnl -= nav * change * costs.total_rate
+            nav, held, previous = equity.at[date, "equity"], target, price
+        expected[symbol] = pnl - impact, impact
+    return expected
 
 
 def test_reconstruct_completed_trades_matches_scalar_reference() -> None:
@@ -501,12 +358,74 @@ def test_reconstruct_completed_trades_matches_scalar_reference() -> None:
         prices, weights, equity, cost_model, dollar_volume=dollar_volume,
         capital_base=100000.0,
     )
-    slow = _reference_reconstruct_completed_trades(
-        prices, weights, equity, cost_model, dollar_volume=dollar_volume,
-        capital_base=100000.0,
-    )
+    expected = _reference_totals(prices, weights, equity, cost_model, dollar_volume, 100000.)
+    assert len(fast) > 20
+    for name, (pnl, impact) in expected.items():
+        trades = [t for t in fast if t.symbol == name]
+        assert sum(t.pnl for t in trades) == pytest.approx(pnl)
+        assert sum(t.impact_dollars for t in trades) == pytest.approx(impact)
+        assert all(t.entry_time <= t.exit_time and t.size > 0 for t in trades)
+        assert sum(t.marked for t in trades) == int(weights[name].iloc[-1] != 0)
 
-    assert len(fast) > 20  # the scenario actually produced a rich ledger
-    assert len(fast) == len(slow)
-    for a, b in zip(fast, slow, strict=True):
-        assert a == b  # dataclass equality: every field, every float, same order
+
+def test_constant_half_weight_rebalances_through_price_round_trip():
+    dates = pd.bdate_range("2020-01-01", periods=3)
+    prices = pd.DataFrame({"A": [100., 200., 100.]}, index=dates)
+    weights = pd.DataFrame({"A": [.5, .5, 0.]}, index=dates)
+    result = run_weight_backtest(prices, weights, None, 100.,
+                                 CostModel(transaction_bps=0, slippage_bps=0))
+    assert result.metrics["ending_equity"] == pytest.approx(112.5)
+    assert result.completed_trades.pnl.tolist() == pytest.approx([12.5])
+
+
+def test_path_counts_first_loss_and_initial_peak():
+    metrics = _path_metrics(np.array([-20., 5., 5.]), 100., bars_per_year=1)
+    returns = np.array([-.2, 5 / 80, 5 / 85])
+    assert metrics["max_dd"] == pytest.approx(-.2)
+    assert metrics["sharpe"] == pytest.approx(returns.mean() / returns.std())
+
+
+@pytest.mark.parametrize("timing, flat", [("close", False), ("next_open", False), ("close", True)])
+def test_ledger_fills_and_sharpes_reconcile(timing, flat):
+    dates = pd.bdate_range("2020-01-01", periods=60)
+    rng = np.random.default_rng(9)
+    prices = pd.DataFrame(100 * np.cumprod(1 + rng.normal(0, .01, (60, 2)), axis=0),
+                          index=dates, columns=["X", "Y"])
+    opening = prices * (1 + rng.normal(0, .007, prices.shape))
+    weights = pd.DataFrame([[1.2, -.3], [1.2, -.3], [.5, -.5], [-.5, .9], [0., .7]] * 12,
+                           index=dates, columns=prices.columns)
+    result = run_weight_backtest(
+        prices, weights, None, 100_000., CostModel(transaction_bps=1., slippage_bps=2.,
+                                                 impact_coef=.003),
+        fill_timing=timing, open_prices=opening, dollar_volume=prices * 1e4,
+        force_flat_at_bar_end=flat, financing_rate_annual=.07, risk_free_rate=.05,
+        validation_extras_config=ValidationExtrasConfig(permutation_n=5),
+        validation_n_permutations=5, n_trials=4,
+    )
+    eq = result.equity
+    prior = eq.equity.shift(1, fill_value=100_000.)
+    fills = result.trades
+    assert result.completed_trades.pnl.sum() == pytest.approx(eq.equity.iloc[-1] - 100_000.)
+    assert fills.estimated_cost.sum() == pytest.approx((prior * eq.trading_cost_return).sum())
+    by_date = fills.delta_weight.abs().groupby(fills.date).sum().reindex(dates, fill_value=0)
+    np.testing.assert_allclose(by_date, eq.turnover)
+    if timing == "next_open":
+        last = result.completed_trades.query("marked")
+        assert len(last) == 2
+        for row in last.itertuples():
+            assert row.exit_price == prices.at[dates[-1], row.symbol]
+    headline = result.metrics["sharpe_net"]
+    diag = result.validation_extras
+    for score in (result.validation["bootstrap"], result.validation["permutation"],
+                  result.validation["deflated_sharpe"], diag["block_bootstrap"],
+                  diag["permutation_block"]):
+        assert score["observed_sharpe"] == pytest.approx(headline, abs=5.1e-5)
+    assert result.validation["deflated_sharpe"]["n_observations"] == len(prices)
+    # The grid at the engine's linear fees must preserve financing and turnover.
+    benchmark = next(cell for cell in diag["cost_stress"]["cells"]
+                     if cell["transaction_bps"] == 1 and cell["slippage_bps"] == 2
+                     and cell["impact_coef"] == 0)
+    excess = eq.gross_return - eq.financing_return - eq.turnover * .0003 - .05 / 252
+    assert benchmark["net_sharpe"] == pytest.approx(
+        np.sqrt(252) * excess.mean() / excess.std(ddof=0), abs=5.1e-5
+    )
