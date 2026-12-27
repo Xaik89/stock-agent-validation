@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from backtest import experiment, fit, score
 from splits import Fold, assert_no_leakage, walk_forward
-from vintages import Release, as_of, audit, fixture, historical_features
+from vintages import Release, as_of, audit, audit_versions, fixture, historical_features
 
 
 class WindowTests(unittest.TestCase):
@@ -61,6 +61,12 @@ class PublicationTests(unittest.TestCase):
         changed = [replace(r, signal=-r.signal) if r.available > 20 else r
                    for r in releases]
         self.assertEqual(historical_features(releases, 21), historical_features(changed, 21))
+
+    def test_same_value_published_late_is_still_invalid(self):
+        rows = [Release(0, 0, 1), Release(0, 2, 1)]
+        self.assertEqual(audit_versions(rows, rows[:1]), (1,))
+        with self.assertRaisesRegex(ValueError, "tick 0"):
+            audit_versions(rows, rows[1:])
 
     def test_bad_revision_is_caught(self):
         with self.assertRaisesRegex(ValueError, "tick 0"):

@@ -4,7 +4,7 @@ import json
 from statistics import mean
 
 from splits import assert_no_leakage, walk_forward
-from vintages import as_of, audit, fixture, historical_features
+from vintages import release_as_of, audit_versions, fixture
 
 
 def fit(features, labels, train):
@@ -37,14 +37,15 @@ def experiment(seed=17):
     embargo = 2
     n = len(labels)
     folds = walk_forward(n, min_train=120, test_size=60, horizon=1, embargo=embargo)
-    clean = historical_features(releases, n)
-    audit(releases, clean)
+    source = tuple(release_as_of(releases, t, t) for t in range(n))
+    clean = audit_versions(releases, source)
     valid = score(clean, labels, folds, embargo)
 
     # Negative control only. This intentionally uses observations from the future.
-    final = tuple(as_of(releases, t, n + 1) for t in range(n))
+    revised = tuple(release_as_of(releases, t, n + 1) for t in range(n))
+    final = tuple(row.signal for row in revised)
     try:
-        audit(releases, final)
+        audit_versions(releases, revised)
     except ValueError as error:
         rejected = str(error)
     else:

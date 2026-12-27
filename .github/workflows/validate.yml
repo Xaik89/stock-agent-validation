@@ -52,6 +52,7 @@ jobs:
         run: |
           python -m validation_lab.demo
           diff -u docs/selection.svg dist/selection.svg
+          python -m validation_lab.experiment --seed 17 > dist/experiment.json
           python backtest.py > dist/report.json
           diff -u reference.json dist/report.json
           echo "$GITHUB_SHA" > dist/commit.txt

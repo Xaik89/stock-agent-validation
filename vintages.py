@@ -25,7 +25,7 @@ def fixture(n=480, seed=17):
     return tuple(releases), changes
 
 
-def as_of(releases, event, cutoff):
+def release_as_of(releases, event, cutoff):
     """Latest version of this event actually published by the cutoff."""
     if cutoff < event:
         raise ValueError("event is in the future")
@@ -35,10 +35,22 @@ def as_of(releases, event, cutoff):
             continue
         if row.available < event or row.available in versions:
             raise ValueError("invalid or ambiguous publication time")
-        versions[row.available] = row.signal
+        versions[row.available] = row
     if not versions:
         raise ValueError("no published observation")
     return versions[max(versions)]
+
+
+def as_of(releases, event, cutoff):
+    return release_as_of(releases, event, cutoff).signal
+
+
+def audit_versions(releases, selected):
+    """Audit the source event, publication time and value before extracting signals."""
+    for t, row in enumerate(selected):
+        if row != release_as_of(releases, t, t):
+            raise ValueError(f"wrong publication at tick {t}, observed release {row.available}")
+    return tuple(row.signal for row in selected)
 
 
 def historical_features(releases, n):
@@ -47,7 +59,7 @@ def historical_features(releases, n):
 
 
 def audit(releases, features):
-    """Fail on the first feature that differs from its historical replay."""
+    """Value-only diagnostic. Use audit_versions for provenance."""
     for t, signal in enumerate(features):
         if signal != as_of(releases, t, t):
             raise ValueError(f"feature at tick {t} differs from historical replay")

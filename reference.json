@@ -89,7 +89,7 @@
       "cases": 357,
       "correct": 315
     },
-    "reason": "feature at tick 3 differs from historical replay",
+    "reason": "wrong publication at tick 0, observed release 2",
     "revised_rows": 232
   },
   "seed": 17
