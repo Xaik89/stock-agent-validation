@@ -1,10 +1,65 @@
-# Stock Agent · Backtest validation
+# Stock Agent · Backtesting and validation
 
 [![Validate and deliver](https://github.com/Xaik89/stock-agent-validation/actions/workflows/validate.yml/badge.svg)](https://github.com/Xaik89/stock-agent-validation/actions/workflows/validate.yml)
 
-A historical data vendor corrects an indicator two days after each observation. If you download the latest table today, can you tell which values a model actually saw when it made a prediction?
+This is the offline backtesting and validation core I extracted from my stock research platform. It takes prices, target weights and execution assumptions as inputs. You can inspect the entire path from a decision to a fill, a cost-adjusted equity curve and a statistical audit.
 
-This small Python experiment recreates a validation problem from my stock research platform. The data is synthetic, the estimator is deliberately simple and the two runs use exactly the same test windows. **Changing which revision is visible moves accuracy by 35.3 percentage points.**
+The demo uses **four synthetic assets, eight randomly generated portfolios and 720 trading days**. The order schedules are generated independently of the prices. All examples run offline. The private strategies, datasets, broker connections and order routing stay outside this repository.
+
+## What survives a fresh test window?
+
+At each of five dates, the selector ranks the eight portfolios using only the training period. It leaves a six-bar gap, freezes the choice and scores it on the next 120 days. Three of the five selected portfolios have negative held-out Sharpe ratios despite positive training scores.
+
+![Training and held-out Sharpe for five chronological folds](docs/selection.svg)
+
+| Seed 17 | Result | Interpretation |
+| --- | ---: | --- |
+| Median held-out Sharpe | −1.119 | The typical selected portfolio did poorly on fresh data. |
+| Probability of backtest overfitting | 30% | On 21 of 70 symmetric splits, the training winner ranked in the lower half on the complementary sample. |
+| Fixed portfolio, next-open Sharpe | −0.423 | The first portfolio was fixed before comparing results. |
+| 95% block-bootstrap interval for that portfolio | [−1.448, +0.590] | The interval includes zero. Each resample uses 21-day blocks. |
+
+The chronological experiment and symmetric splits answer different questions. Only the chronological run restricts selection to the past. Both illustrate a validation procedure on simulated data. They say nothing about expected market returns.
+
+## Run the full pipeline
+
+Use Python 3.11–3.13. From a fresh checkout on macOS or Linux, run the following.
+
+```sh
+git clone https://github.com/Xaik89/stock-agent-validation.git
+cd stock-agent-validation
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m validation_lab.demo --seed 17 --output dist
+```
+
+Open `dist/selection.svg` to inspect the chart. Look in `validation.json` for the full report, including warnings. The CSVs hold the equity curve, fills, closed trades and the aligned candidate return panel. Each candidate is a separate simulated account. The fold comparison does not simulate reallocating capital between accounts.
+
+## Follow a run through the code
+
+| Stage | Implementation | Check |
+| --- | --- | --- |
+| Decision time | [Input guards](validation_lab/lookahead.py) and [historical revisions](vintages.py) | Do timestamps align, has the lookback window closed and was the feature actually available? |
+| Execution | [Weight engine](validation_lab/engine.py) and [intraday fills](validation_lab/execution.py) | Does a new position miss the overnight gap before its first open? How does extra latency change the fill? |
+| Accounting | [Fees and slippage](validation_lab/costs.py), [capacity](validation_lab/capacity.py) and [metrics](validation_lab/metrics.py) | Can the net curve be reconciled to gross returns, turnover, market impact and financing? |
+| Inference | [Validation](validation_lab/validation.py) and [cost stress](validation_lab/cost_stress.py) | Does the conclusion change with block resampling, repeated permutations or higher costs? |
+| Selection | [Outer windows](validation_lab/nested_walkforward.py), [train-only selector](validation_lab/selection.py) and [selection statistics](validation_lab/statistics.py) | Does the training winner generalize? How much does the number of trials affect Sharpe significance? |
+| Attribution | [Factors](validation_lab/factor_attribution.py), [benchmarks](validation_lab/benchmarks.py) and [regimes](validation_lab/regimes.py) | Is the result explained by market exposure, a benchmark or a small subset of days? |
+
+[Start at the demo](validation_lab/demo.py) to see the modules connected. [The regression suite](tests/) includes a scalar reference for the vectorized trade ledger, a future-data mutation test, missing-open rejection and a test for noncontiguous regime returns.
+
+### Modeling boundaries
+
+- The daily engine applies target weights to returns and charges changes in targets. The next-open model adds overnight and intraday contributions using the old and new books. It is a bar-level approximation.
+- [Fixed-book diagnostics](validation_lab/walkforward.py) score one existing stream across 28 combinations of blocks. They do not refit. [Chronological selection](validation_lab/selection.py) repeats the candidate choice on each training slice.
+- Full-sample regime quantiles describe the past. Using them as decision inputs would leak information. The impact stress grid includes a full-participation upper bound, distinct from the volume-based impact in the engine.
+- Completed-trade shuffling probes path sensitivity. Return permutations test timing. Neither establishes whether a feature was available on the decision date.
+
+## A separate leakage experiment
+
+A historical data vendor corrects an indicator two days after each observation. If you download the latest table today, can you tell which values a model actually saw when it made a prediction?
 
 | Input seen by the model | Correct decisions | Accuracy | Audit |
 | --- | ---: | ---: | --- |
@@ -14,21 +69,17 @@ This small Python experiment recreates a validation problem from my stock resear
 
 The valid model ties the baseline. The apparent gain comes from a future revision that encodes information about the outcome. This is a constructed failure case. No market returns or trading performance are inferred.
 
-## Reproduce it
-
-Python 3.11+ with the standard library. No downloads, API keys or market feeds are needed after cloning.
+Run the separate, standard-library-only example from the same checkout.
 
 ```sh
-git clone https://github.com/Xaik89/stock-agent-validation.git
-cd stock-agent-validation
-python3 -m unittest discover -v
-python3 backtest.py > report.json
-diff -u reference.json report.json
+mkdir -p dist
+python backtest.py > dist/report.json
+diff -u reference.json dist/report.json
 ```
 
 An empty diff means the [reference report](reference.json) was reproduced. It includes each fold’s boundaries, last available training label and correct prediction count.
 
-## Two independent checks
+### Two independent checks
 
 **1. What was known at prediction time?** [vintages.py](vintages.py) separates the time an event occurs from the time a version is published. At tick *t*, the agent sees the initial observation. The direction label arrives at *t + 1*. A revised observation arrives at *t + 2*. Rebuilding each feature at its original cutoff keeps that revision out of both training and evaluation.
 
@@ -41,8 +92,8 @@ An empty diff means the [reference report](reference.json) was reproduced. It in
 
 [backtest.py](backtest.py) refits once per block. It chooses whether to follow or invert a binary signal using the training slice alone. The final partial block contributes 57 cases. Accuracy weights each decision equally. The rejected run is scored separately so that the effect of the bug remains measurable.
 
-## Tests and delivery
+The [standalone tests](test_validation.py) also change future revisions and rerun the historical feature computation. If an earlier decision changes, the test fails.
 
-[The test suite](test_validation.py) covers boundary equality, missing and duplicate timestamps, truncated histories, edits to future observations, a deliberately leaking fold and a contaminated feature. Seed 17 fixes the example. Its generator makes the initial signal correct with probability 0.54 and the revision correct with probability 0.90.
+## Continuous integration and delivery
 
-[GitHub Actions](.github/workflows/validate.yml) checks Python 3.11, 3.12 and 3.13 on pull requests and pushes to main. Only a passing main push delivers a report artifact with the commit ID and a SHA-256 checksum. The report is the deliverable. This project has no brokerage connection or live execution path.
+[GitHub Actions](.github/workflows/validate.yml) runs the tests and regenerates the chart and reference report on all three Python versions. A successful push to main also builds the downloadable research bundle with the exact commit ID and SHA-256 checksums. The [workflow runs](https://github.com/Xaik89/stock-agent-validation/actions/workflows/validate.yml) retain these artifacts for 14 days.
