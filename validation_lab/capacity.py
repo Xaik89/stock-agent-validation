@@ -17,6 +17,9 @@ def estimate_capacity(
     dollar_volume: pd.DataFrame,
     adv_lookback_days: int = 21,
     participation_cap: float = 0.10,
+    *,
+    traded_weights: pd.DataFrame | None = None,
+    initial_cash: float | None = None,
 ) -> dict[str, float]:
     """Estimate strategy capacity from per-trade participation in dollar volume.
 
@@ -35,7 +38,10 @@ def estimate_capacity(
 
     previous_weights = applied_weights.shift(1).fillna(0.0)
     delta = (applied_weights - previous_weights).abs()
-    prev_equity = equity["equity"].shift(1).fillna(float(equity["equity"].iloc[0]))
+    if traded_weights is not None:
+        delta = traded_weights
+    first = float(equity["equity"].iloc[0]) if initial_cash is None else initial_cash
+    prev_equity = equity["equity"].shift(1, fill_value=first)
 
     notional = delta.mul(prev_equity, axis=0)
     participation = notional.div(adv)

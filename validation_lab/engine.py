@@ -177,7 +177,8 @@ def run_weight_backtest(
     equity.index.name = "date"
 
     trades = _build_trades(
-        trade_prices, trade_weights, equity, cost_model, dollar_volume, initial_cash
+        trade_prices, trade_weights, equity, cost_model, dollar_volume, initial_cash,
+        round_trip=force_flat_at_bar_end,
     )
     benchmark_close = close[benchmark_symbol] if benchmark_symbol in close.columns else None
     # SPY and QQQ are universal yardsticks: prefer an explicitly supplied reference
@@ -197,7 +198,8 @@ def run_weight_backtest(
         risk_free_rate=risk_free_rate,
     )
     if dollar_volume is not None:
-        metrics.update(estimate_capacity(trade_weights, equity, dollar_volume))
+        metrics.update(estimate_capacity(trade_weights, equity, dollar_volume,
+                                         traded_weights=fill_delta.abs(), initial_cash=initial_cash))
     benchmark_equity = _benchmark_equity_frame(
         benchmark_close,
         equity.index,
@@ -217,17 +219,6 @@ def run_weight_backtest(
             capital_base=float(initial_cash),
         )
 
-    execution_model = ExecutionModel(
-        return_legs=return_legs,
-        cost_return=cost_return,
-        trade_prices=trade_prices,
-        trade_weights=trade_weights,
-        cost_model=cost_model,
-        traded_symbols=traded_symbols,
-        dollar_volume=dollar_volume,
-        capital_base=float(initial_cash),
-        completed_trades=flat_completed_trades,
-    )
     reconstructed = (
         flat_completed_trades
         if flat_completed_trades is not None
@@ -238,7 +229,22 @@ def run_weight_backtest(
             cost_model,
             dollar_volume=dollar_volume,
             capital_base=float(initial_cash),
+            closing_prices=close if fill_timing == "next_open" else None,
         )
+    )
+    execution_model = ExecutionModel(
+        return_legs=return_legs,
+        cost_return=cost_return,
+        trade_prices=trade_prices,
+        trade_weights=trade_weights,
+        cost_model=cost_model,
+        traded_symbols=traded_symbols,
+        dollar_volume=dollar_volume,
+        capital_base=float(initial_cash),
+        completed_trades=reconstructed,
+        turnover=turnover,
+        financing_return=financing_return,
+        risk_free_rate=risk_free_rate,
     )
     completed_trades = _completed_trades_frame(reconstructed)
     metrics.update(trade_economics_from_frame(completed_trades))
@@ -260,6 +266,7 @@ def run_weight_backtest(
         extras_report = compute_validation_extras(
             execution_model=execution_model,
             equity_curve=equity["equity"],
+            net_returns=net_return,
             benchmark_close=benchmark_close,
             rates_close=rates_close,
             universe_close=universe_close,
@@ -359,6 +366,7 @@ def _completed_trades_frame(trades: list[Any]) -> pd.DataFrame:
         "pnl",
         "pnl_pct",
         "impact_dollars",
+        "marked",
     ]
     rows = [
         {
@@ -373,6 +381,7 @@ def _completed_trades_frame(trades: list[Any]) -> pd.DataFrame:
             "pnl": t.pnl,
             "pnl_pct": t.pnl_pct,
             "impact_dollars": t.impact_dollars,
+            "marked": t.marked,
         }
         for t in trades
     ]
@@ -418,7 +427,8 @@ def _flat_bar_completed_trades(
                 impact_return = (
                     cost_model.impact_coef * float(np.sqrt(participation)) * 2.0 * weight
                 )
-        pnl = prior_equity * (gross_return - linear_cost_return - impact_return)
+        financing = equity.at[date, "financing_return"] * weight / equity.at[date, "exposure"]
+        pnl = prior_equity * (gross_return - linear_cost_return - impact_return - financing)
         rows.append(
             CompletedTrade(
                 symbol=str(symbol),
@@ -486,26 +496,29 @@ def _build_trades(
     cost_model: CostModel,
     dollar_volume: pd.DataFrame | None = None,
     capital_base: float = 0.0,
+    *,
+    round_trip: bool = False,
 ) -> pd.DataFrame:
-    previous_weights = target_weights.shift(1).fillna(0.0)
+    previous_weights = target_weights * 0 if round_trip else target_weights.shift(1).fillna(0.0)
+    entry_prices = prices.shift(1) if round_trip else prices
     delta = target_weights - previous_weights
     rows: list[dict[str, object]] = []
-    previous_equity = equity["equity"].shift(1).fillna(float(equity["equity"].iloc[0]))
+    previous_equity = equity["equity"].shift(1, fill_value=capital_base)
 
     # Visit only changed positions, retaining date and column order.
     nonzero = delta.stack()
-    nonzero = nonzero[nonzero.abs() >= 1e-12]
+    nonzero = nonzero[nonzero != 0]
     for (date, symbol), delta_weight_raw in nonzero.items():
         delta_weight = float(delta_weight_raw)
         notional = delta_weight * float(previous_equity.loc[date])
         participation = _trade_participation(
-            delta_weight, capital_base, dollar_volume, date, symbol
+            delta_weight * (2 if round_trip else 1), capital_base, dollar_volume, date, symbol
         )
         rows.append(
             {
                 "date": date,
                 "symbol": symbol,
-                "price": float(prices.loc[date, symbol]),
+                "price": float(entry_prices.loc[date, symbol]),
                 "previous_weight": float(previous_weights.loc[date, symbol]),
                 "target_weight": float(target_weights.loc[date, symbol]),
                 "delta_weight": delta_weight,
@@ -515,6 +528,15 @@ def _build_trades(
                 "impact_bps": cost_model.impact_rate(participation) * 10_000.0,
             }
         )
+
+        if round_trip:
+            # Match the engine's symmetric entry/exit weight and combined
+            # participation bound for a synthetic same-session round trip.
+            rows.append({
+                **rows[-1], "price": float(prices.loc[date, symbol]),
+                "previous_weight": delta_weight, "target_weight": 0.0,
+                "delta_weight": -delta_weight, "estimated_notional": -notional,
+            })
 
     return pd.DataFrame(
         rows,

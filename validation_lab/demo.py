@@ -87,6 +87,8 @@ def main():
         table.to_csv(args.output / f"{name}.csv", index=name in ("equity", "candidates"))
     print(f"Output: {args.output} | PBO: {report['pbo']['pbo']:.1%}")
     print("Median held-out Sharpe:", report["selection"]["median_sharpe"])
+    ci = report["diagnostics"]["block_bootstrap"]
+    print("Block-bootstrap 95% interval:", ci["ci_lower"], ci["ci_upper"])
 
 
 if __name__ == "__main__":
