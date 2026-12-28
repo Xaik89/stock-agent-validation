@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="682" viewBox="0 0 960 682" role="img"><title>Six groups of checks for data, execution, time, statistical uncertainty, selection and robustness.</title>
+<rect x="1" y="1" width="958" height="680" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STOCK AGENT    /    VALIDATION FRAMEWORK</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Six ways to challenge a backtest</text>
+<rect x="26" y="110" width="442" height="142" rx="6" fill="#eff6ff" stroke="#1559ad" stroke-width="1.5"/>
+<text x="43" y="138" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1559ad" font-weight="700" text-anchor="start">01    DATA INTEGRITY</text>
+<text x="43" y="174" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">Could we know it then?</text>
+<text x="43" y="208" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Publication times and label delays</text>
+<text x="43" y="234" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Feed reconciliation · future mutation</text>
+<rect x="492" y="110" width="442" height="142" rx="6" fill="#eff6ff" stroke="#1559ad" stroke-width="1.5"/>
+<text x="509" y="138" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1559ad" font-weight="700" text-anchor="start">02    EXECUTION</text>
+<text x="509" y="174" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">Could the order earn it?</text>
+<text x="509" y="208" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Close vs next open · fill latency</text>
+<text x="509" y="234" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Impact · financing · capacity</text>
+<rect x="26" y="269" width="442" height="142" rx="6" fill="#f5f2fb" stroke="#6840ac" stroke-width="1.5"/>
+<text x="43" y="297" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6840ac" font-weight="700" text-anchor="start">03    TEMPORAL VALIDATION</text>
+<text x="43" y="333" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">Does it hold up later?</text>
+<text x="43" y="367" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Expanding folds · purging · embargo</text>
+<text x="43" y="393" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Fixed-book combinatorial splits</text>
+<rect x="492" y="269" width="442" height="142" rx="6" fill="#f5f2fb" stroke="#6840ac" stroke-width="1.5"/>
+<text x="509" y="297" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6840ac" font-weight="700" text-anchor="start">04    STATISTICAL INFERENCE</text>
+<text x="509" y="333" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">How uncertain is it?</text>
+<text x="509" y="367" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Monte Carlo · block permutations</text>
+<text x="509" y="393" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Circular block bootstrap</text>
+<rect x="26" y="428" width="442" height="142" rx="6" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="43" y="456" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">05    SELECTION BIAS</text>
+<text x="43" y="492" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">How many trials did we run?</text>
+<text x="43" y="526" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Cross-trial Sharpe dispersion · DSR</text>
+<text x="43" y="552" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Symmetric splits · PBO</text>
+<rect x="492" y="428" width="442" height="142" rx="6" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="509" y="456" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">06    ROBUSTNESS</text>
+<text x="509" y="492" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#172b42" font-weight="700" text-anchor="start">What explains the result?</text>
+<text x="509" y="526" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Cost stress · volatility regimes</text>
+<text x="509" y="552" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Benchmarks · factor attribution</text>
+<rect x="26" y="594" width="908" height="66" rx="5" fill="#f3f6fa" stroke="#aebed0" stroke-width="1.5"/>
+<text x="480" y="635" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="middle">Selection review    /    Reject    ·    Insufficient evidence    ·    Require fresh holdout</text>
+</svg>

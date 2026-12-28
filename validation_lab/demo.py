@@ -10,6 +10,9 @@ import pandas as pd
 from validation_lab.chart import render
 from validation_lab.costs import CostModel
 from validation_lab.engine import run_weight_backtest
+from validation_lab.evidence import review_selection, search_audit
+from validation_lab.reconciliation import reconcile_frames
+from validation_lab.figures import render_figures
 from validation_lab.selection import evaluate_selection
 from validation_lab.statistics import probability_of_backtest_overfitting
 from validation_lab.validation_extras import ValidationExtrasConfig
@@ -68,6 +71,19 @@ def run(seed=17):
         "selection": evaluate_selection(panel),
         "pbo": probability_of_backtest_overfitting(panel.to_numpy(), n_splits=8),
     }
+    report["search_audit"] = search_audit(panel)
+    report["retrospective_screen"] = review_selection(report["selection"], report["pbo"])
+
+    # Separate feed controls, never used to select the eight portfolios.
+    feed = pd.DataFrame({"symbol": "A", "date": close.index, "close": close["A"]})
+    scaled = feed.assign(close=feed.close / 2)
+    spike = scaled.copy()
+    spike.iloc[100, spike.columns.get_loc("close")] *= 1.1
+    report["feed_controls"] = {
+        "scaled_levels": reconcile_frames(feed, scaled),
+        "scaled_returns": reconcile_frames(feed, scaled, basis="returns"),
+        "spike_returns": reconcile_frames(feed, spike, basis="returns"),
+    }
     tables = {"equity": anchor.equity, "fills": anchor.trades,
               "round_trips": anchor.completed_trades, "candidates": panel}
     return report, tables
@@ -83,6 +99,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "validation.json").write_text(payload + "\n", encoding="utf-8")
     (args.output / "selection.svg").write_text(render(report["selection"]), encoding="utf-8")
+    for name, svg in render_figures(report, tables).items():
+        (args.output / name).write_text(svg, encoding="utf-8")
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=name in ("equity", "candidates"))
     print(f"Output: {args.output} | PBO: {report['pbo']['pbo']:.1%}")

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img"><title>How sensitive is the fixed portfolio?</title>
+<rect width="960" height="486" fill="#fff" rx="8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26.0" y="24.0" width="5.0" height="56.0" fill="#ef8f22"/>
+<text x="45.0" y="39.0" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STOCK AGENT    /    SYNTHETIC DATA    /    SEED 17</text>
+<text x="44.0" y="78.0" font-size="30" fill="#172b42" font-weight="700" text-anchor="start">How sensitive is the fixed portfolio?</text>
+<text x="28.0" y="128.0" font-size="22" fill="#1559ad" font-weight="700" text-anchor="start">Execution costs</text>
+<text x="28.0" y="158.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Net Sharpe with impact disabled</text>
+<text x="28.0" y="201.0" font-size="17" fill="#435971" font-weight="400" text-anchor="start">Fee</text>
+<text x="144.0" y="201.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">0.5</text>
+<text x="46.0" y="241.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">0.5</text>
+<rect x="101.0" y="214.0" width="86.0" height="41.0" fill="#e7f3fe"/>
+<text x="144.0" y="241.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.401</text>
+<text x="46.0" y="286.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">1</text>
+<rect x="101.0" y="259.0" width="86.0" height="41.0" fill="#e7f3fe"/>
+<text x="144.0" y="286.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.406</text>
+<text x="46.0" y="331.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">2</text>
+<rect x="101.0" y="304.0" width="86.0" height="41.0" fill="#bfdcff"/>
+<text x="144.0" y="331.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.415</text>
+<text x="46.0" y="376.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">5</text>
+<rect x="101.0" y="349.0" width="86.0" height="41.0" fill="#88b3e8"/>
+<text x="144.0" y="376.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.444</text>
+<text x="234.0" y="201.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">1</text>
+<rect x="191.0" y="214.0" width="86.0" height="41.0" fill="#e7f3fe"/>
+<text x="234.0" y="241.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.406</text>
+<rect x="191.0" y="259.0" width="86.0" height="41.0" fill="#e7f3fe"/>
+<text x="234.0" y="286.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.410</text>
+<rect x="191.0" y="304.0" width="86.0" height="41.0" fill="#bfdcff"/>
+<text x="234.0" y="331.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.420</text>
+<rect x="191.0" y="349.0" width="86.0" height="41.0" fill="#88b3e8"/>
+<text x="234.0" y="376.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.448</text>
+<text x="324.0" y="201.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">2</text>
+<rect x="281.0" y="214.0" width="86.0" height="41.0" fill="#bfdcff"/>
+<text x="324.0" y="241.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.415</text>
+<rect x="281.0" y="259.0" width="86.0" height="41.0" fill="#bfdcff"/>
+<text x="324.0" y="286.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.420</text>
+<rect x="281.0" y="304.0" width="86.0" height="41.0" fill="#bfdcff"/>
+<text x="324.0" y="331.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.429</text>
+<rect x="281.0" y="349.0" width="86.0" height="41.0" fill="#3369a9"/>
+<text x="324.0" y="376.0" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">-0.458</text>
+<text x="414.0" y="201.0" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">5</text>
+<rect x="371.0" y="214.0" width="86.0" height="41.0" fill="#88b3e8"/>
+<text x="414.0" y="241.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.444</text>
+<rect x="371.0" y="259.0" width="86.0" height="41.0" fill="#88b3e8"/>
+<text x="414.0" y="286.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">-0.448</text>
+<rect x="371.0" y="304.0" width="86.0" height="41.0" fill="#3369a9"/>
+<text x="414.0" y="331.0" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">-0.458</text>
+<rect x="371.0" y="349.0" width="86.0" height="41.0" fill="#12477c"/>
+<text x="414.0" y="376.0" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">-0.486</text>
+<text x="28.0" y="430.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Rows · transaction fee (bp)</text>
+<text x="28.0" y="458.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Columns · slippage (bp)</text>
+<rect x="481.0" y="110.0" width="1.0" height="352.0" fill="#d5dfe9"/>
+<text x="510.0" y="128.0" font-size="22" fill="#007663" font-weight="700" text-anchor="start">Benchmark volatility</text>
+<text x="510.0" y="158.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Annualized Sharpe with modeled impact</text>
+<rect x="709.0" y="185.0" width="2.0" height="208.0" fill="#d5dfe9"/>
+<text x="510.0" y="220.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Low · 231 bars</text>
+<text x="914.0" y="220.0" font-size="20" fill="#a54808" font-weight="700" text-anchor="end">-1.132</text>
+<rect x="530.0" y="235.0" width="180.0" height="28.0" fill="#a54808"/>
+<text x="510.0" y="331.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">High · 238 bars</text>
+<text x="914.0" y="331.0" font-size="20" fill="#007663" font-weight="700" text-anchor="end">+0.145</text>
+<rect x="710.0" y="346.0" width="23.0" height="28.0" fill="#007663"/>
+<text x="710.0" y="405.0" font-size="16" fill="#435971" font-weight="400" text-anchor="middle">0</text>
+<text x="510.0" y="437.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Full-sample volatility groups describe</text>
+<text x="510.0" y="461.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">past returns. They use future information.</text>
+</g></svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img"><title>What changes when the same history is resampled?</title>
+<rect width="960" height="486" fill="#fff" rx="8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26.0" y="24.0" width="5.0" height="56.0" fill="#ef8f22"/>
+<text x="45.0" y="39.0" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STOCK AGENT    /    SYNTHETIC DATA    /    SEED 17</text>
+<text x="44.0" y="78.0" font-size="30" fill="#172b42" font-weight="700" text-anchor="start">What changes when the same history is resampled?</text>
+<text x="29.0" y="128.0" font-size="21" fill="#1559ad" font-weight="700" text-anchor="start">Cumulative ledger P&amp;L ($k)</text>
+<text x="29.0" y="153.0" font-size="17" fill="#435971" font-weight="400" text-anchor="start">1,000 random orderings of the same outcomes</text>
+<rect x="86.0" y="360.0" width="369.0" height="1.0" fill="#d5dfe9"/>
+<text x="76.0" y="366.0" font-size="16" fill="#435971" font-weight="400" text-anchor="end">-25</text>
+<rect x="86.0" y="225.7" width="369.0" height="1.0" fill="#d5dfe9"/>
+<text x="76.0" y="231.7" font-size="16" fill="#435971" font-weight="400" text-anchor="end">0</text>
+<rect x="86.0" y="172.0" width="369.0" height="1.0" fill="#d5dfe9"/>
+<text x="76.0" y="178.0" font-size="16" fill="#435971" font-weight="400" text-anchor="end">10</text>
+<rect x="86.0" y="225.7" width="5.2" height="0.0" fill="#c2ddfc"/>
+<rect x="91.1" y="209.7" width="5.2" height="36.2" fill="#c2ddfc"/>
+<rect x="96.2" y="197.2" width="5.2" height="57.2" fill="#c2ddfc"/>
+<rect x="101.4" y="192.7" width="5.2" height="66.5" fill="#c2ddfc"/>
+<rect x="106.5" y="191.5" width="5.2" height="75.3" fill="#c2ddfc"/>
+<rect x="111.6" y="190.8" width="5.2" height="81.1" fill="#c2ddfc"/>
+<rect x="116.8" y="186.8" width="5.2" height="87.2" fill="#c2ddfc"/>
+<rect x="121.9" y="185.4" width="5.2" height="93.3" fill="#c2ddfc"/>
+<rect x="127.0" y="183.9" width="5.2" height="98.5" fill="#c2ddfc"/>
+<rect x="132.1" y="181.8" width="5.2" height="106.7" fill="#c2ddfc"/>
+<rect x="137.2" y="182.6" width="5.2" height="108.5" fill="#c2ddfc"/>
+<rect x="142.4" y="180.1" width="5.2" height="112.8" fill="#c2ddfc"/>
+<rect x="147.5" y="178.9" width="5.2" height="119.3" fill="#c2ddfc"/>
+<rect x="152.6" y="180.2" width="5.2" height="122.9" fill="#c2ddfc"/>
+<rect x="157.8" y="177.7" width="5.2" height="128.8" fill="#c2ddfc"/>
+<rect x="162.9" y="178.3" width="5.2" height="129.4" fill="#c2ddfc"/>
+<rect x="168.0" y="177.1" width="5.2" height="134.1" fill="#c2ddfc"/>
+<rect x="173.1" y="178.2" width="5.2" height="133.6" fill="#c2ddfc"/>
+<rect x="178.2" y="179.0" width="5.2" height="134.4" fill="#c2ddfc"/>
+<rect x="183.4" y="179.9" width="5.2" height="136.5" fill="#c2ddfc"/>
+<rect x="188.5" y="177.3" width="5.2" height="140.8" fill="#c2ddfc"/>
+<rect x="193.6" y="176.9" width="5.2" height="143.6" fill="#c2ddfc"/>
+<rect x="198.8" y="178.4" width="5.2" height="147.1" fill="#c2ddfc"/>
+<rect x="203.9" y="177.4" width="5.2" height="151.6" fill="#c2ddfc"/>
+<rect x="209.0" y="175.8" width="5.2" height="153.2" fill="#c2ddfc"/>
+<rect x="214.1" y="178.0" width="5.2" height="150.4" fill="#c2ddfc"/>
+<rect x="219.2" y="178.1" width="5.2" height="155.5" fill="#c2ddfc"/>
+<rect x="224.4" y="178.8" width="5.2" height="154.8" fill="#c2ddfc"/>
+<rect x="229.5" y="177.2" width="5.2" height="157.2" fill="#c2ddfc"/>
+<rect x="234.6" y="176.0" width="5.2" height="160.3" fill="#c2ddfc"/>
+<rect x="239.8" y="180.4" width="5.2" height="157.4" fill="#c2ddfc"/>
+<rect x="244.9" y="182.4" width="5.2" height="158.3" fill="#c2ddfc"/>
+<rect x="250.0" y="189.1" width="5.2" height="155.2" fill="#c2ddfc"/>
+<rect x="255.1" y="189.2" width="5.2" height="156.2" fill="#c2ddfc"/>
+<rect x="260.2" y="188.2" width="5.2" height="157.7" fill="#c2ddfc"/>
+<rect x="265.4" y="191.3" width="5.2" height="161.6" fill="#c2ddfc"/>
+<rect x="270.5" y="189.6" width="5.2" height="160.8" fill="#c2ddfc"/>
+<rect x="275.6" y="188.6" width="5.2" height="163.2" fill="#c2ddfc"/>
+<rect x="280.8" y="190.8" width="5.2" height="163.1" fill="#c2ddfc"/>
+<rect x="285.9" y="192.1" width="5.2" height="161.0" fill="#c2ddfc"/>
+<rect x="291.0" y="191.9" width="5.2" height="164.9" fill="#c2ddfc"/>
+<rect x="296.1" y="195.9" width="5.2" height="158.8" fill="#c2ddfc"/>
+<rect x="301.2" y="196.2" width="5.2" height="156.9" fill="#c2ddfc"/>
+<rect x="306.4" y="198.7" width="5.2" height="153.9" fill="#c2ddfc"/>
+<rect x="311.5" y="198.3" width="5.2" height="156.0" fill="#c2ddfc"/>
+<rect x="316.6" y="200.1" width="5.2" height="156.6" fill="#c2ddfc"/>
+<rect x="321.8" y="198.8" width="5.2" height="158.9" fill="#c2ddfc"/>
+<rect x="326.9" y="202.9" width="5.2" height="153.7" fill="#c2ddfc"/>
+<rect x="332.0" y="204.1" width="5.2" height="152.0" fill="#c2ddfc"/>
+<rect x="337.1" y="207.5" width="5.2" height="150.3" fill="#c2ddfc"/>
+<rect x="342.2" y="209.8" width="5.2" height="146.6" fill="#c2ddfc"/>
+<rect x="347.4" y="213.1" width="5.2" height="141.9" fill="#c2ddfc"/>
+<rect x="352.5" y="216.5" width="5.2" height="140.1" fill="#c2ddfc"/>
+<rect x="357.6" y="217.9" width="5.2" height="136.2" fill="#c2ddfc"/>
+<rect x="362.8" y="219.1" width="5.2" height="134.1" fill="#c2ddfc"/>
+<rect x="367.9" y="223.9" width="5.2" height="128.9" fill="#c2ddfc"/>
+<rect x="373.0" y="226.7" width="5.2" height="127.7" fill="#c2ddfc"/>
+<rect x="378.1" y="226.4" width="5.2" height="126.1" fill="#c2ddfc"/>
+<rect x="383.2" y="230.1" width="5.2" height="122.4" fill="#c2ddfc"/>
+<rect x="388.4" y="231.8" width="5.2" height="121.7" fill="#c2ddfc"/>
+<rect x="393.5" y="233.7" width="5.2" height="117.3" fill="#c2ddfc"/>
+<rect x="398.6" y="239.0" width="5.2" height="111.6" fill="#c2ddfc"/>
+<rect x="403.8" y="241.1" width="5.2" height="109.4" fill="#c2ddfc"/>
+<rect x="408.9" y="244.6" width="5.2" height="103.1" fill="#c2ddfc"/>
+<rect x="414.0" y="248.8" width="5.2" height="99.0" fill="#c2ddfc"/>
+<rect x="419.1" y="250.5" width="5.2" height="95.3" fill="#c2ddfc"/>
+<rect x="424.2" y="253.9" width="5.2" height="89.3" fill="#c2ddfc"/>
+<rect x="429.4" y="260.3" width="5.2" height="79.6" fill="#c2ddfc"/>
+<rect x="434.5" y="266.4" width="5.2" height="74.0" fill="#c2ddfc"/>
+<rect x="439.6" y="270.7" width="5.2" height="66.9" fill="#c2ddfc"/>
+<rect x="444.8" y="278.7" width="5.2" height="52.6" fill="#c2ddfc"/>
+<rect x="449.9" y="280.5" width="5.2" height="35.7" fill="#c2ddfc"/>
+<rect x="455.0" y="306.3" width="5.2" height="0.0" fill="#c2ddfc"/>
+<polyline points="86.0,225.7 91.1,225.5 96.2,226.0 101.4,226.9 106.5,229.0 111.6,230.1 116.8,231.2 121.9,231.6 127.0,232.8 132.1,233.6 137.2,235.0 142.4,237.0 147.5,237.8 152.6,238.8 157.8,240.4 162.9,241.7 168.0,242.9 173.1,243.4 178.2,245.0 183.4,245.9 188.5,247.8 193.6,249.5 198.8,250.5 203.9,251.4 209.0,252.7 214.1,253.7 219.2,254.7 224.4,255.6 229.5,257.5 234.6,258.7 239.8,260.4 244.9,262.7 250.0,262.7 255.1,262.8 260.2,263.9 265.4,265.6 270.5,265.2 275.6,266.2 280.8,266.5 285.9,268.5 291.0,270.9 296.1,271.9 301.2,273.5 306.4,274.2 311.5,276.1 316.6,276.7 321.8,278.6 326.9,279.6 332.0,281.3 337.1,284.0 342.2,283.2 347.4,283.9 352.5,285.2 357.6,285.5 362.8,286.0 367.9,287.2 373.0,288.5 378.1,290.3 383.2,291.6 388.4,292.5 393.5,293.8 398.6,295.0 403.8,295.4 408.9,296.7 414.0,297.7 419.1,299.1 424.2,300.3 429.4,301.1 434.5,302.7 439.6,303.7 444.8,305.4 449.9,306.4 455.0,306.3" fill="none" stroke="#1559ad" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="86.0,225.7 91.1,226.8 96.2,233.3 101.4,240.5 106.5,244.2 111.6,249.2 116.8,224.2 121.9,226.3 127.0,226.7 132.1,224.5 137.2,227.6 142.4,237.0 147.5,241.1 152.6,225.1 157.8,222.4 162.9,221.9 168.0,229.3 173.1,231.3 178.2,223.1 183.4,234.5 188.5,260.3 193.6,258.3 198.8,258.2 203.9,258.0 209.0,265.0 214.1,265.0 219.2,263.0 224.4,262.7 229.5,268.1 234.6,279.1 239.8,277.8 244.9,277.6 250.0,277.6 255.1,277.0 260.2,261.7 265.4,288.9 270.5,286.3 275.6,286.3 280.8,283.8 285.9,281.5 291.0,277.0 296.1,239.8 301.2,238.9 306.4,234.3 311.5,276.7 316.6,275.7 321.8,275.3 326.9,273.9 332.0,274.0 337.1,275.8 342.2,275.2 347.4,285.7 352.5,281.7 357.6,290.1 362.8,292.8 367.9,285.3 373.0,275.4 378.1,268.7 383.2,266.3 388.4,267.2 393.5,267.9 398.6,264.7 403.8,284.9 408.9,293.4 414.0,290.0 419.1,290.4 424.2,290.1 429.4,318.3 434.5,314.1 439.6,332.0 444.8,330.6 449.9,302.4 455.0,306.3" fill="none" stroke="#a54808" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="86.0" y="387.0" font-size="16" fill="#435971" font-weight="400" text-anchor="start">0</text>
+<text x="455.0" y="387.0" font-size="16" fill="#435971" font-weight="400" text-anchor="end">72 ledger entries</text>
+<text x="29.0" y="426.0" font-size="18" fill="#a54808" font-weight="700" text-anchor="start">Recorded order</text>
+<text x="187.0" y="426.0" font-size="18" fill="#1559ad" font-weight="700" text-anchor="start">Median and 5–95% band</text>
+<text x="29.0" y="458.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">The last value is fixed by construction.</text>
+<rect x="481.0" y="110.0" width="1.0" height="352.0" fill="#d5dfe9"/>
+<text x="510.0" y="128.0" font-size="21" fill="#007663" font-weight="700" text-anchor="start">Annualized Sharpe</text>
+<text x="510.0" y="153.0" font-size="17" fill="#435971" font-weight="400" text-anchor="start">1,000 resamples in 21-day blocks</text>
+<rect x="520.0" y="358.3" width="13.0" height="1.7" fill="#007663"/>
+<rect x="535.0" y="360.0" width="13.0" height="0.0" fill="#007663"/>
+<rect x="550.0" y="356.5" width="13.0" height="3.5" fill="#007663"/>
+<rect x="565.0" y="354.8" width="13.0" height="5.2" fill="#007663"/>
+<rect x="580.0" y="347.9" width="13.0" height="12.1" fill="#007663"/>
+<rect x="595.0" y="340.9" width="13.0" height="19.1" fill="#007663"/>
+<rect x="610.0" y="332.3" width="13.0" height="27.7" fill="#007663"/>
+<rect x="625.0" y="288.9" width="13.0" height="71.1" fill="#007663"/>
+<rect x="640.0" y="287.2" width="13.0" height="72.8" fill="#007663"/>
+<rect x="655.0" y="264.7" width="13.0" height="95.3" fill="#007663"/>
+<rect x="670.0" y="238.7" width="13.0" height="121.3" fill="#007663"/>
+<rect x="685.0" y="228.3" width="13.0" height="131.7" fill="#007663"/>
+<rect x="700.0" y="178.0" width="13.0" height="182.0" fill="#007663"/>
+<rect x="715.0" y="195.3" width="13.0" height="164.7" fill="#007663"/>
+<rect x="730.0" y="191.9" width="13.0" height="168.1" fill="#007663"/>
+<rect x="745.0" y="200.5" width="13.0" height="159.5" fill="#007663"/>
+<rect x="760.0" y="207.5" width="13.0" height="152.5" fill="#007663"/>
+<rect x="775.0" y="266.4" width="13.0" height="93.6" fill="#007663"/>
+<rect x="790.0" y="271.6" width="13.0" height="88.4" fill="#007663"/>
+<rect x="805.0" y="283.7" width="13.0" height="76.3" fill="#007663"/>
+<rect x="820.0" y="325.3" width="13.0" height="34.7" fill="#007663"/>
+<rect x="835.0" y="334.0" width="13.0" height="26.0" fill="#007663"/>
+<rect x="850.0" y="346.1" width="13.0" height="13.9" fill="#007663"/>
+<rect x="865.0" y="354.8" width="13.0" height="5.2" fill="#007663"/>
+<rect x="880.0" y="358.3" width="13.0" height="1.7" fill="#007663"/>
+<rect x="895.0" y="354.8" width="13.0" height="5.2" fill="#007663"/>
+<rect x="770.4" y="173.0" width="2.0" height="189.0" fill="#172b42"/>
+<text x="770.4" y="387.0" font-size="16" fill="#435971" font-weight="400" text-anchor="middle">0</text>
+<text x="520.0" y="387.0" font-size="16" fill="#435971" font-weight="400" text-anchor="middle">-2.3</text>
+<text x="910.0" y="387.0" font-size="16" fill="#435971" font-weight="400" text-anchor="middle">1.3</text>
+<text x="510.0" y="426.0" font-size="19" fill="#007663" font-weight="700" text-anchor="start">95% interval   [-1.429, +0.618]</text>
+<text x="510.0" y="458.0" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Fixed portfolio · next-open returns</text>
+</g></svg>

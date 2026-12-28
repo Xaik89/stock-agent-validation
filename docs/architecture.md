@@ -9,6 +9,7 @@ The [entry point](../validation_lab/demo.py) creates open and close prices, a be
 1. **Fix the comparison.** Replay `book_0` twice, first with close fills and then with next-open fills. Use the latter for extended diagnostics.
 2. **Build a return panel.** Reuse the next-open result for `book_0` and run the other seven accounts with the same timing. Each column holds one account’s daily net returns.
 3. **Measure selection effects.** Run chronological selection and symmetric splits on the panel. Keep both separate from the bootstrap for the fixed portfolio.
+4. **Audit the search.** Record the full-sample winner, the dispersion of annualized Sharpe across unique histories and the retrospective decision about the walk-forward selector. Run feed controls independently of these calculations.
 
 ## Output files
 
@@ -20,6 +21,11 @@ The [entry point](../validation_lab/demo.py) creates open and close prices, a be
 | `candidates.csv` | Aligned daily net returns | All eight next-open accounts |
 | `validation.json` | Execution comparison, portfolio diagnostics, selection results and overfitting estimate | Full run |
 | `selection.svg` | Training and test Sharpe by fold | Selected accounts |
+| `search.svg` | Five-fold selection repeated on prefixes of the candidate panel | Two through eight candidates |
+| `uncertainty.svg` | Ledger paths and bootstrap distribution | Next-open `book_0` |
+| `sensitivity.svg` | Fee and slippage grid, plus volatility slices | Fixed portfolio |
+
+The [method guide](methods.md) maps the diagnostics to JSON fields. The CI bundle also contains the two classification reports, `commit.txt`, `dependencies.txt` and `SHA256SUMS`. After extracting the archive, run `sha256sum --check SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS to verify the listed files.
 
 ## Follow a run through the code
 

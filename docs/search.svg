@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img"><title>How much does a wider search buy?</title>
+<rect width="960" height="486" fill="#fff" rx="8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26.0" y="24.0" width="5.0" height="56.0" fill="#ef8f22"/>
+<text x="45.0" y="39.0" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STOCK AGENT    /    SYNTHETIC DATA    /    SEED 17</text>
+<text x="44.0" y="78.0" font-size="30" fill="#172b42" font-weight="700" text-anchor="start">How much does a wider search buy?</text>
+<text x="28.0" y="122.0" font-size="20" fill="#435971" font-weight="400" text-anchor="start">Median annualized Sharpe over five expanding windows</text>
+<rect x="99.0" y="350.0" width="792.0" height="1.5" fill="#d5dfe9"/>
+<text x="84.0" y="355.0" font-size="17" fill="#435971" font-weight="400" text-anchor="end">-1.25</text>
+<rect x="99.0" y="239.4" width="792.0" height="1.5" fill="#435971"/>
+<text x="84.0" y="244.4" font-size="17" fill="#435971" font-weight="400" text-anchor="end">0</text>
+<rect x="99.0" y="173.0" width="792.0" height="1.5" fill="#d5dfe9"/>
+<text x="84.0" y="178.0" font-size="17" fill="#435971" font-weight="400" text-anchor="end">0.75</text>
+<polyline points="111.0,289.1 236.8,212.6 362.7,175.7 488.5,175.7 614.3,175.7 740.2,175.7 866.0,175.7" fill="none" stroke="#1559ad" stroke-width="3" stroke-linejoin="round"/>
+<rect x="107.0" y="285.1" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="232.8" y="208.6" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="358.7" y="171.7" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="484.5" y="171.7" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="610.3" y="171.7" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="736.2" y="171.7" width="8.0" height="8.0" fill="#1559ad"/>
+<rect x="862.0" y="171.7" width="8.0" height="8.0" fill="#1559ad"/>
+<polyline points="111.0,301.6 236.8,301.6 362.7,338.4 488.5,338.4 614.3,338.4 740.2,338.4 866.0,338.4" fill="none" stroke="#a54808" stroke-width="3" stroke-linejoin="round"/>
+<rect x="107.0" y="297.6" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="232.8" y="297.6" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="358.7" y="334.4" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="484.5" y="334.4" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="610.3" y="334.4" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="736.2" y="334.4" width="8.0" height="8.0" fill="#a54808"/>
+<rect x="862.0" y="334.4" width="8.0" height="8.0" fill="#a54808"/>
+<text x="111.0" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">2</text>
+<text x="236.8" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">3</text>
+<text x="362.7" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">4</text>
+<text x="488.5" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">5</text>
+<text x="614.3" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">6</text>
+<text x="740.2" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">7</text>
+<text x="866.0" y="382.0" font-size="18" fill="#172b42" font-weight="700" text-anchor="middle">8</text>
+<text x="480.0" y="410.0" font-size="18" fill="#435971" font-weight="400" text-anchor="middle">Number of portfolios searched in fixed order</text>
+<text x="30.0" y="456.0" font-size="21" fill="#1559ad" font-weight="700" text-anchor="start">Training at 8   +0.719</text>
+<text x="360.0" y="456.0" font-size="21" fill="#a54808" font-weight="700" text-anchor="start">Held out at 8   -1.119</text>
+</g></svg>
