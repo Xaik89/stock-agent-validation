@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="612" viewBox="0 0 960 612" role="img"><title>With a 28 percent overnight gap, the next-open fill earns only the 1.5625 percent intraday return.</title>
+<rect x="1" y="1" width="958" height="610" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">BACKTEST    /    EXECUTION TIMING</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Which position earns the overnight return?</text>
+<text x="28" y="119" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">One asset, $100,000 in cash and a target weight of 100%. Costs are zero in this test.</text>
+<text x="237" y="177" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="700" text-anchor="middle">Decision at close</text>
+<text x="237" y="218" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#172b42" font-weight="700" text-anchor="middle">$100</text>
+<path d="M237 234V473" fill="none" stroke="#c7d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="527" y="177" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="700" text-anchor="middle">Next open</text>
+<text x="527" y="218" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#172b42" font-weight="700" text-anchor="middle">$128</text>
+<path d="M527 234V473" fill="none" stroke="#c7d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="817" y="177" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="700" text-anchor="middle">Next close</text>
+<text x="817" y="218" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#172b42" font-weight="700" text-anchor="middle">$130</text>
+<path d="M817 234V473" fill="none" stroke="#c7d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M279 208L472 208" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M478 208L467.9560216565646 203.51463501634473L467.9560216565646 212.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M578 208L764 208" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 208L759.9560216565646 203.51463501634473L759.9560216565646 212.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="380" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ab5207" font-weight="700" text-anchor="middle">+28%</text>
+<text x="674" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#007663" font-weight="700" text-anchor="middle">+1.5625%</text>
+<text x="27" y="287" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1559ad" font-weight="700" text-anchor="start">Close fill</text>
+<rect x="237" y="252" width="580" height="52" rx="5" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="527" y="285" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="white" font-weight="700" text-anchor="middle">Invested from $100 to $130</text>
+<text x="237" y="338" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">$100,000 × 130 / 100</text>
+<text x="817" y="338" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1559ad" font-weight="700" text-anchor="end">$130,000.00</text>
+<text x="27" y="414" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#007663" font-weight="700" text-anchor="start">Next-open fill</text>
+<rect x="237" y="379" width="284" height="52" rx="5" fill="#fff6ec" stroke="#ab5207" stroke-width="1.5"/>
+<text x="379" y="412" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ab5207" font-weight="700" text-anchor="middle">Cash overnight</text>
+<rect x="527" y="379" width="290" height="52" rx="5" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="672" y="412" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="white" font-weight="700" text-anchor="middle">Buy at $128</text>
+<text x="237" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">$100,000 × 130 / 128</text>
+<text x="817" y="464" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#007663" font-weight="700" text-anchor="end">$101,562.50</text>
+<rect x="26" y="502" width="908" height="85" rx="5" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="46" y="534" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">REGRESSION CHECK</text>
+<text x="46" y="565" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="600" text-anchor="start">A new position earns only the move after its fill. The previous position earns the gap.</text>
+</svg>

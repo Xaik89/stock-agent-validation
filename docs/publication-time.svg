@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="677" viewBox="0 0 960 677" role="img"><title>A deliberately invalid future revision raises apparent accuracy from 52.9 to 88.2 percent. The timestamp audit catches it immediately.</title>
+<rect x="1" y="1" width="958" height="675" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">DATA LEAKAGE    /    PUBLICATION TIME</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Which version was available at the decision?</text>
+<text x="27" y="124" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">The same observation can have several versions. Each carries its own publication time.</text>
+<rect x="26" y="169" width="256" height="126" rx="5" fill="#fff" stroke="#1559ad" stroke-width="1.5"/>
+<rect x="26" y="169" width="5" height="126" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="44" y="201" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">t    ·    Decision</text>
+<text x="44" y="231" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Original observation</text>
+<text x="44" y="256" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">becomes public.</text>
+<path d="M285 232L341 232" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M347 232L336.9560216565646 227.51463501634473L336.9560216565646 236.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="351" y="169" width="257" height="126" rx="5" fill="#fff" stroke="#6840ac" stroke-width="1.5"/>
+<rect x="351" y="169" width="5" height="126" rx="1" fill="#6840ac" stroke="none" stroke-width="1.5"/>
+<text x="369" y="201" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">t + 1    ·    Outcome</text>
+<text x="369" y="231" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">The direction label</text>
+<text x="369" y="256" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">becomes known.</text>
+<path d="M610 232L667 232" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673 232L662.9560216565646 227.51463501634473L662.9560216565646 236.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="677" y="169" width="257" height="126" rx="5" fill="#fff" stroke="#ab5207" stroke-width="1.5"/>
+<rect x="677" y="169" width="5" height="126" rx="1" fill="#ab5207" stroke="none" stroke-width="1.5"/>
+<text x="695" y="201" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">t + 2    ·    Revision</text>
+<text x="695" y="231" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">An update reflects</text>
+<text x="695" y="256" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">the outcome.</text>
+<path d="M154 297L154 339" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M154 345L158.48536498365527 334.9560216565646L149.51463501634473 334.9560216565646Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M805 297L805 339" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M805 345L809.4853649836552 334.9560216565646L800.5146350163448 334.9560216565646Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="348" width="432" height="178" rx="6" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="43" y="376" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">PASS    /    AS OF THE DECISION</text>
+<rect x="502" y="348" width="432" height="178" rx="6" fill="#fff6ec" stroke="#ab5207" stroke-width="1.5"/>
+<text x="519" y="376" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ab5207" font-weight="700" text-anchor="start">REJECT    /    LATEST REVISION</text>
+<text x="46" y="427" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#007663" font-weight="700" text-anchor="start">52.9%</text>
+<text x="182" y="424" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">189 of 357 correct</text>
+<text x="46" y="468" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">Only the original version was available.</text>
+<text x="46" y="497" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">Accuracy matches the baseline.</text>
+<text x="522" y="427" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ab5207" font-weight="700" text-anchor="start">88.2%</text>
+<text x="658" y="424" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">315 of 357 correct</text>
+<text x="522" y="468" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">The revision arrived after the decision.</text>
+<text x="522" y="497" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">This score is diagnostic only.</text>
+<rect x="26" y="553" width="908" height="98" rx="5" fill="#f3f6fa" stroke="#aebed0" stroke-width="1.5"/>
+<text x="46" y="586" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">WHY CHECK THE TIMESTAMP?</text>
+<text x="46" y="622" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="600" text-anchor="start">The first values match. The date fails at tick 0. A value-only check misses it until tick 3.</text>
+</svg>

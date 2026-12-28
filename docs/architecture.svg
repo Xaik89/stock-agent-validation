@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="681" viewBox="0 0 960 681" role="img"><title>Each simulated account produces returns. A fixed portfolio tests execution and a panel of eight portfolios tests selection.</title>
+<rect x="1" y="1" width="958" height="679" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STOCK AGENT    /    OFFLINE RESEARCH</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">From target weights to a validation report</text>
+<rect x="26" y="109" width="908" height="182" rx="6" fill="#eff6ff" stroke="#1559ad" stroke-width="1.5"/>
+<text x="43" y="137" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1559ad" font-weight="700" text-anchor="start">01    PORTFOLIO REPLAY    /    720 DAILY BARS</text>
+<rect x="46" y="156" width="233" height="112" rx="5" fill="#fff" stroke="#1559ad" stroke-width="1.5"/>
+<rect x="46" y="156" width="5" height="112" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="64" y="188" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Synthetic inputs</text>
+<text x="64" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">4 assets and volume</text>
+<text x="64" y="243" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">8 target schedules</text>
+<path d="M281 212L326 212" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 212L321.9560216565646 207.51463501634473L321.9560216565646 216.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="335" y="156" width="282" height="112" rx="5" fill="#fff" stroke="#1559ad" stroke-width="1.5"/>
+<rect x="335" y="156" width="5" height="112" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="353" y="188" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Execution engine</text>
+<text x="353" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Check timestamps</text>
+<text x="353" y="243" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Apply fill timing and costs</text>
+<path d="M619 212L667 212" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673 212L662.9560216565646 207.51463501634473L662.9560216565646 216.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="676" y="156" width="238" height="112" rx="5" fill="#fff" stroke="#1559ad" stroke-width="1.5"/>
+<rect x="676" y="156" width="5" height="112" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="694" y="188" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Account history</text>
+<text x="694" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Net returns, equity</text>
+<text x="694" y="243" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Fills and trade ledger</text>
+<path d="M796 292V316H243" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243 316L243 335" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M243 341L247.48536498365527 330.9560216565646L238.51463501634473 330.9560216565646Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M716 316L716 335" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M716 341L720.4853649836552 330.9560216565646L711.5146350163448 330.9560216565646Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="344" width="437" height="182" rx="6" fill="#f5f2fb" stroke="#6840ac" stroke-width="1.5"/>
+<text x="43" y="372" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6840ac" font-weight="700" text-anchor="start">02A    FIXED PORTFOLIO</text>
+<rect x="496" y="344" width="438" height="182" rx="6" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="513" y="372" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">02B    ALL EIGHT PORTFOLIOS</text>
+<rect x="46" y="390" width="397" height="115" rx="5" fill="#fff" stroke="#6840ac" stroke-width="1.5"/>
+<rect x="46" y="390" width="5" height="115" rx="1" fill="#6840ac" stroke="none" stroke-width="1.5"/>
+<text x="64" y="422" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Execution sensitivity</text>
+<text x="64" y="452" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Compare close and next-open fills.</text>
+<text x="64" y="477" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Resample blocks of daily returns.</text>
+<rect x="516" y="390" width="398" height="115" rx="5" fill="#fff" stroke="#007663" stroke-width="1.5"/>
+<rect x="516" y="390" width="5" height="115" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="534" y="422" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Selection bias</text>
+<text x="534" y="452" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Rank on the past, score the next block.</text>
+<text x="534" y="477" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Check overfitting on symmetric splits.</text>
+<path d="M243 527V551H716V527" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 551L480 568" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 574L484.48536498365524 563.9560216565646L475.51463501634476 563.9560216565646Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="577" width="908" height="78" rx="5" fill="#f3f6fa" stroke="#aebed0" stroke-width="1.5"/>
+<text x="47" y="608" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">03    RESEARCH OUTPUTS</text>
+<text x="46" y="637" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="start">validation.json</text>
+<text x="280" y="637" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="start">selection.svg</text>
+<text x="494" y="637" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">Equity, fills, trades and candidates as CSV</text>
+</svg>

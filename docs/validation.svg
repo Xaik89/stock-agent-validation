@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="687" viewBox="0 0 960 687" role="img"><title>Walk-forward selection measures future performance. Symmetric splits check rankings. The bootstrap quantifies uncertainty for book zero.</title>
+<rect x="1" y="1" width="958" height="685" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">STATISTICAL VALIDATION    /    SEED 17</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Three questions about the same simulation</text>
+<rect x="26" y="111" width="908" height="169" rx="6" fill="#eff6ff" stroke="#1559ad" stroke-width="1.5"/>
+<text x="43" y="139" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1559ad" font-weight="700" text-anchor="start">DOES THE SELECTED PORTFOLIO HOLD UP ON FUTURE DATES?</text>
+<rect x="44" y="156" width="450" height="107" rx="5" fill="#fff" stroke="#1559ad" stroke-width="1.5"/>
+<rect x="44" y="156" width="5" height="107" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="62" y="188" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Walk-forward selection</text>
+<text x="62" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Rank eight portfolios on past data.</text>
+<text x="62" y="243" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Score one winner over the next 120 bars.</text>
+<path d="M496 210L541 210" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547 210L536.9560216565646 205.51463501634473L536.9560216565646 214.48536498365527Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="156" width="365" height="107" rx="5" fill="white" stroke="#1559ad" stroke-width="1.5"/>
+<text x="732" y="203" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#1559ad" font-weight="700" text-anchor="middle">−1.119</text>
+<text x="732" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="500" text-anchor="middle">Median held-out Sharpe</text>
+<rect x="26" y="300" width="908" height="169" rx="6" fill="#f5f2fb" stroke="#6840ac" stroke-width="1.5"/>
+<text x="43" y="328" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6840ac" font-weight="700" text-anchor="start">HOW OFTEN DOES THE WINNER DROP INTO THE BOTTOM HALF?</text>
+<rect x="44" y="345" width="450" height="107" rx="5" fill="#fff" stroke="#6840ac" stroke-width="1.5"/>
+<rect x="44" y="345" width="5" height="107" rx="1" fill="#6840ac" stroke="none" stroke-width="1.5"/>
+<text x="62" y="377" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Symmetric splits</text>
+<text x="62" y="407" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Choose four of eight blocks for ranking.</text>
+<text x="62" y="432" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Check the winner on the other four.</text>
+<path d="M496 399L541 399" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547 399L536.9560216565646 394.51463501634476L536.9560216565646 403.48536498365524Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="345" width="365" height="107" rx="5" fill="white" stroke="#6840ac" stroke-width="1.5"/>
+<text x="732" y="392" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#6840ac" font-weight="700" text-anchor="middle">21 / 70 = 30%</text>
+<text x="732" y="426" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="500" text-anchor="middle">Backtest overfitting estimate</text>
+<rect x="26" y="489" width="908" height="169" rx="6" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="43" y="517" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#007663" font-weight="700" text-anchor="start">HOW UNCERTAIN IS THE SHARPE RATIO OF ONE FIXED PORTFOLIO?</text>
+<rect x="44" y="534" width="450" height="107" rx="5" fill="#fff" stroke="#007663" stroke-width="1.5"/>
+<rect x="44" y="534" width="5" height="107" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="62" y="566" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#172b42" font-weight="700" text-anchor="start">Block bootstrap</text>
+<text x="62" y="596" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Fix book_0 before comparing results.</text>
+<text x="62" y="621" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="400" text-anchor="start">Resample its returns in 21-day blocks.</text>
+<path d="M496 588L541 588" fill="none" stroke="#566f89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547 588L536.9560216565646 583.5146350163448L536.9560216565646 592.4853649836552Z" fill="#566f89" stroke="#566f89" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="534" width="365" height="107" rx="5" fill="white" stroke="#007663" stroke-width="1.5"/>
+<text x="732" y="581" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#007663" font-weight="700" text-anchor="middle">[−1.429, +0.618]</text>
+<text x="732" y="615" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="500" text-anchor="middle">95% interval for book_0</text>
+</svg>

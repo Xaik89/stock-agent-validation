@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="672" viewBox="0 0 960 672" role="img"><title>Five expanding windows with six-bar gaps select book 3 once and book 2 four times. Three winners have negative test Sharpe.</title>
+<rect x="1" y="1" width="958" height="670" rx="8" fill="#fff" stroke="#c8d3df"/>
+<rect x="26" y="24" width="5" height="56" rx="1" fill="#ef8f22" stroke="none" stroke-width="1.5"/>
+<text x="45" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">VALIDATION    /    EXPANDING WINDOWS    /    SEED 17</text>
+<text x="44" y="78" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Does the training winner hold up on new data?</text>
+<text x="27" y="122" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#435971" font-weight="400" text-anchor="start">Rank eight portfolios on past returns. Freeze the winner and score the next 120 bars.</text>
+<rect x="28" y="156" width="23" height="16" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<text x="61" y="171" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#172b42" font-weight="600" text-anchor="start">Training history</text>
+<rect x="264" y="156" width="23" height="16" rx="1" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<text x="297" y="171" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#172b42" font-weight="600" text-anchor="start">6-bar gap</text>
+<rect x="454" y="156" width="23" height="16" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="487" y="171" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#172b42" font-weight="600" text-anchor="start">Held-out period</text>
+<text x="716" y="171" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#435971" font-weight="700" text-anchor="start">ANNUALIZED SHARPE</text>
+<path d="M90 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">0</text>
+<path d="M184.8 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184.8" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">120</text>
+<path d="M279.6 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="279.6" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">240</text>
+<path d="M374.40000000000003 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.40000000000003" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">360</text>
+<path d="M469.20000000000005 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="469.20000000000005" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">480</text>
+<path d="M564 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="564" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">600</text>
+<path d="M658.8000000000001 226v279" fill="none" stroke="#dae3ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="658.8000000000001" y="215" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#435971" font-weight="400" text-anchor="middle">720</text>
+<text x="741" y="214" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">Train</text>
+<text x="866" y="214" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#435971" font-weight="700" text-anchor="middle">Held out</text>
+<rect x="90" y="239" width="568.8000000000001" height="35" rx="2" fill="#edf2f8" stroke="none" stroke-width="1.5"/>
+<text x="29" y="263" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">F1</text>
+<rect x="90" y="239" width="90.06" height="35" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<rect x="180.06" y="239" width="4.74" height="35" rx="0" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<rect x="184.8" y="239" width="94.80000000000001" height="35" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="135.03" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">114</text>
+<text x="232.20000000000002" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">book_3</text>
+<text x="741" y="263" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="middle">+0.72</text>
+<text x="866" y="263" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ab5207" font-weight="700" text-anchor="middle">−1.27</text>
+<rect x="90" y="293" width="568.8000000000001" height="35" rx="2" fill="#edf2f8" stroke="none" stroke-width="1.5"/>
+<text x="29" y="317" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">F2</text>
+<rect x="90" y="293" width="184.86" height="35" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<rect x="274.86" y="293" width="4.74" height="35" rx="0" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<rect x="279.6" y="293" width="94.80000000000001" height="35" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="182.43" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">234</text>
+<text x="327" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">book_2</text>
+<text x="741" y="317" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="middle">+0.30</text>
+<text x="866" y="317" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ab5207" font-weight="700" text-anchor="middle">−1.35</text>
+<rect x="90" y="347" width="568.8000000000001" height="35" rx="2" fill="#edf2f8" stroke="none" stroke-width="1.5"/>
+<text x="29" y="371" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">F3</text>
+<rect x="90" y="347" width="279.66" height="35" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<rect x="369.66" y="347" width="4.74" height="35" rx="0" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<rect x="374.40000000000003" y="347" width="94.80000000000001" height="35" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="229.83" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">354</text>
+<text x="421.8" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">book_2</text>
+<text x="741" y="371" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="middle">+0.08</text>
+<text x="866" y="371" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007663" font-weight="700" text-anchor="middle">+2.20</text>
+<rect x="90" y="401" width="568.8000000000001" height="35" rx="2" fill="#edf2f8" stroke="none" stroke-width="1.5"/>
+<text x="29" y="425" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">F4</text>
+<rect x="90" y="401" width="374.46000000000004" height="35" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<rect x="464.46000000000004" y="401" width="4.74" height="35" rx="0" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<rect x="469.20000000000005" y="401" width="94.80000000000001" height="35" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="277.23" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">474</text>
+<text x="516.6" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">book_2</text>
+<text x="741" y="425" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="middle">+0.78</text>
+<text x="866" y="425" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007663" font-weight="700" text-anchor="middle">+1.51</text>
+<rect x="90" y="455" width="568.8000000000001" height="35" rx="2" fill="#edf2f8" stroke="none" stroke-width="1.5"/>
+<text x="29" y="479" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#172b42" font-weight="700" text-anchor="start">F5</text>
+<rect x="90" y="455" width="469.26000000000005" height="35" rx="1" fill="#1559ad" stroke="none" stroke-width="1.5"/>
+<rect x="559.26" y="455" width="4.74" height="35" rx="0" fill="#ec8b19" stroke="none" stroke-width="1.5"/>
+<rect x="564" y="455" width="94.80000000000001" height="35" rx="1" fill="#007663" stroke="none" stroke-width="1.5"/>
+<text x="324.63" y="479" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">594</text>
+<text x="611.4" y="479" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="white" font-weight="700" text-anchor="middle">book_2</text>
+<text x="741" y="479" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#172b42" font-weight="700" text-anchor="middle">+0.84</text>
+<text x="866" y="479" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ab5207" font-weight="700" text-anchor="middle">−1.12</text>
+<text x="28" y="543" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#435971" font-weight="400" text-anchor="start">Numbers in blue count training bars. The gap covers one label bar and five embargo bars.</text>
+<rect x="26" y="573" width="908" height="74" rx="5" fill="#edf8f6" stroke="#007663" stroke-width="1.5"/>
+<text x="47" y="619" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">3 of 5 winners scored below zero out of sample.</text>
+<text x="912" y="619" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#007663" font-weight="700" text-anchor="end">Median Sharpe   −1.119</text>
+</svg>
